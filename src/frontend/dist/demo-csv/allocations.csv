@@ -1,0 +1,11 @@
+allocation_id,consultant_id,project_id,role,allocated_hours_per_week,start_date,end_date,phase,notes
+ALLOC-001,CONS-001,PROJ-MDT,Engagement Lead,8,2026-01-06,2026-07-04,All Phases,Principal oversight and client steering committee liaison
+ALLOC-002,CONS-001,PROJ-AFA,Engagement Lead,6,2026-02-02,2026-06-05,All Phases,Principal oversight and deliverable review
+ALLOC-003,CONS-002,PROJ-MDT,Lead Consultant,32,2026-01-06,2026-07-04,All Phases,Primary delivery lead for technology workstream
+ALLOC-004,CONS-002,PROJ-AFA,Senior Advisor,8,2026-02-02,2026-04-04,Fieldwork & Analysis,Systems and technology advisory
+ALLOC-005,CONS-003,PROJ-AFA,Lead Analyst,32,2026-02-02,2026-06-05,All Phases,Lead financial analyst and audit delivery
+ALLOC-006,CONS-003,PROJ-MDT,Finance Workstream,8,2026-03-02,2026-06-06,Implementation,Financial process redesign support
+ALLOC-007,CONS-004,PROJ-MDT,Data & Analytics,32,2026-01-20,2026-07-04,Discovery & Implementation,Data architecture and reporting layer build-out
+ALLOC-008,CONS-004,PROJ-AFA,Data Analyst,8,2026-02-02,2026-05-01,Fieldwork & Analysis,Power BI dashboard for audit findings
+ALLOC-009,CONS-005,PROJ-MDT,Research Analyst,20,2026-01-06,2026-04-04,Discovery & Planning,Stakeholder interviews and current-state documentation
+ALLOC-010,CONS-005,PROJ-AFA,Analyst,20,2026-02-02,2026-06-05,All Phases,Financial documentation and client deliverable support

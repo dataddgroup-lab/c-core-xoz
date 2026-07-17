@@ -1,0 +1,880 @@
+// Version: 1.0.0
+type ActionEvent__270318799 =
+  {actionType : Text; dayOfWeek : Nat; hourOfDay : Nat; timestamp : Int};
+type ApprovalChain__387951261 =
+  {expenseThreshold : Nat; ptoApprovalRole : Text; requireReceiptAbove : Nat};
+type ApprovalGate__9999682 =
+  {
+    #CanaryDeploymentGate;
+    #FinalCommitGate;
+    #MultiStepChain;
+    #PreCommitReview;
+    #RoleBasedApproval
+  };
+type ApprovalRequest__560428536 =
+  {
+    afterState : Text;
+    approvals : [(Text, Int)];
+    auditId : Text;
+    beforeState : Text;
+    caraWorkflowId : Text;
+    createdAt : Int;
+    entityId : Text;
+    entityType : Text;
+    expiresAt : Int;
+    initiatorId : Text;
+    initiatorRole : Text;
+    rejections : [(Text, Text, Int)];
+    requestId : Text;
+    requestedGate : ApprovalGate__9999682;
+    requiredRoles : [GovernanceRole__987621684];
+    status : {#Approved; #Expired; #Pending; #Rejected};
+    workflowId : Text
+  };
+type ApprovalStepStatus__191956921 = {#Approved; #Pending; #Rejected};
+type ApprovalStepType__277411820 =
+  {#FinanceRecording; #ManagerReview; #Submitted};
+type AssignedTask__979164684 =
+  {
+    completedAt : ?Int;
+    completedBy : ?Text;
+    description : Text;
+    dueDate : Text;
+    id : Text;
+    status : Text;
+    templateTaskId : Text;
+    title : Text
+  };
+type AuditAction__298667104 =
+  {
+    #BillingAction;
+    #Create;
+    #Delete;
+    #Export;
+    #Import;
+    #Login;
+    #Logout;
+    #PayrollAction;
+    #PermissionChange;
+    #SettingsChange;
+    #Update
+  };
+type AuditEntry__585553920 =
+  {
+    action : AuditAction__298667104;
+    actorPrincipal : Text;
+    actorRole : Text;
+    after : ?Text;
+    before : ?Text;
+    firmId : Text;
+    id : Text;
+    ipHint : Text;
+    sessionId : Text;
+    targetEntity : Text;
+    targetId : Text;
+    timestamp : Nat64
+  };
+type CircuitBreakerConfig__881311913 =
+  {
+    failureThreshold : Nat;
+    name : Text;
+    successThreshold : Nat;
+    timeoutNs : Nat64
+  };
+type CircuitState__249106019 = {#Closed; #HalfOpen; #Open};
+type Circuit__1051906412 =
+  {
+    config : CircuitBreakerConfig__881311913;
+    var failureCount : Nat;
+    var lastFailureAt : ?Nat64;
+    var openedAt : ?Nat64;
+    var state : CircuitState__249106019;
+    var successCount : Nat;
+    var totalFailures : Nat64;
+    var totalRequests : Nat64
+  };
+type ComponentHealth__947112018 =
+  {
+    lastChecked : Nat64;
+    latencyNs : ?Nat64;
+    message : Text;
+    name : Text;
+    status : HealthStatus__30769347
+  };
+type ConflictResolution__424787279 =
+  {#ClientWins; #ManualResolution; #Merged; #ServerWins};
+type ConflictStatus__913447548 =
+  {#AutoResolved; #Escalated; #ManuallyResolved; #Pending};
+type ConflictType__256120459 =
+  {
+    #ConcurrentEdit;
+    #DeletedEntity;
+    #DuplicateCreate;
+    #StaleWrite;
+    #VersionMismatch
+  };
+type Conflict__552239253 =
+  {
+    clientData : Text;
+    clientVersion : Nat64;
+    conflictType : ConflictType__256120459;
+    detectedAt : Nat64;
+    entityId : Text;
+    entityType : Text;
+    firmId : Text;
+    id : Text;
+    resolution : ?ConflictResolution__424787279;
+    resolvedAt : ?Nat64;
+    serverData : Text;
+    serverVersion : Nat64;
+    status : ConflictStatus__913447548
+  };
+type Conversation__958564668 =
+  {
+    createdAt : Int;
+    messages : [Message__930086832];
+    updatedAt : Int;
+    userId : Text
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DemoEvent__89319861 =
+  {
+    action : Text;
+    durationSeconds : Nat;
+    eventType : Text;
+    firmId : Text;
+    id : Text;
+    isDemo : Bool;
+    pagePath : Text;
+    result : Text;
+    sessionId : Text;
+    timestamp : Int;
+    userId : Text
+  };
+type DemoSession__532281215 =
+  {
+    actionCount : Nat;
+    featuresExplored : [Text];
+    firmId : Text;
+    id : Text;
+    lastActiveAt : Int;
+    pageCount : Nat;
+    startedAt : Int;
+    userId : Text
+  };
+type EmailNotification__24754391 =
+  {
+    body : Text;
+    id : Text;
+    relatedId : Text;
+    relatedType : Text;
+    sentAt : Int;
+    subject : Text;
+    toEmail : Text;
+    toName : Text
+  };
+type EmailNotification__280416265 =
+  {
+    body : Text;
+    id : Text;
+    relatedId : Text;
+    relatedType : Text;
+    sentAt : Int;
+    subject : Text;
+    toEmail : Text;
+    toName : Text
+  };
+type EntryStatus__360940289 = {#active; #archived};
+type EventEntry__768353580 =
+  {
+    entityId : Text;
+    entityType : Text;
+    eventType : EventType__359547969;
+    firmId : Text;
+    hash : Text;
+    id : Text;
+    idempotencyKey : Text;
+    payload : Text;
+    previousHash : Text;
+    principalId : Text;
+    sequenceNumber : Nat64;
+    timestamp : Nat64;
+    version : Nat64
+  };
+type EventType__359547969 =
+  {
+    #AccountingEntry;
+    #BillingEvent;
+    #ExpenseEntry;
+    #InvoiceEvent;
+    #PayrollEvent;
+    #ProjectUpdate;
+    #SystemEvent;
+    #TimeEntry;
+    #UserAction
+  };
+type ExpenseApprovalStep__1067039935 =
+  {
+    approver : ?Text;
+    approverName : ?Text;
+    expenseId : Text;
+    id : Text;
+    notes : ?Text;
+    status : ApprovalStepStatus__191956921;
+    stepType : ApprovalStepType__277411820;
+    timestamp : Int
+  };
+type ExpenseCategory__21641222 =
+  {
+    #AccommodationLodging;
+    #ClientEntertainment;
+    #Communications;
+    #ConferenceEvents;
+    #Equipment;
+    #EquipmentSupplies;
+    #Meals;
+    #MealsEntertainment;
+    #Miscellaneous;
+    #Other;
+    #PrintingMaterials;
+    #ProfessionalDevelopment;
+    #Software;
+    #SoftwareSubscriptions;
+    #Supplies;
+    #Travel;
+    #TravelTransportation
+  };
+type ExpenseStatus__161418722 =
+  {#Draft; #FinanceRecorded; #ManagerApproved; #ManagerRejected; #Submitted};
+type Expense__169745093 =
+  {
+    amount : Float;
+    category : ExpenseCategory__21641222;
+    createdAt : Int;
+    description : Text;
+    employeeId : Text;
+    employeeName : Text;
+    firmId : Text;
+    id : Text;
+    projectId : ?Text;
+    receiptUrl : ?Text;
+    status : ExpenseStatus__161418722;
+    submittedAt : ?Int
+  };
+type FeatureFlag__97822958 =
+  {
+    createdAt : Nat64;
+    description : Text;
+    enabled : Bool;
+    enabledForFirms : [Text];
+    enabledForRoles : [Text];
+    name : Text;
+    rolloutPercent : Nat;
+    updatedAt : Nat64
+  };
+type FirmActivityEntry__620723777 =
+  {completedAt : Int; firmId : Text; role : Text; workflowId : Text};
+type FirmPattern__264927033 =
+  {
+    averageApprovalTime : Nat;
+    firmId : Text;
+    lastUpdated : Int;
+    mostUsedModules : [Text];
+    peakActivityHour : Nat;
+    topWorkflowsByRole : [(Text, [Text])];
+    workflowCompletionRate : Nat
+  };
+type FirmSettings__677280948 =
+  {
+    approvalChain : ApprovalChain__387951261;
+    auditLogRetentionDays : Nat;
+    caraMemoryEnabled : Bool;
+    currency : Text;
+    enabledModules : [Text];
+    firmId : Text;
+    firmName : Text;
+    fiscalYearStart : Text;
+    industry : Text;
+    supportEmail : Text;
+    timezone : Text;
+    updatedAt : Int;
+    updatedBy : Text
+  };
+type GovernanceRole__987621684 =
+  {
+    #CanaryApprover;
+    #ComplianceOfficer;
+    #ExecutiveApprover;
+    #FinanceController;
+    #HRAdmin;
+    #ProjectDirector;
+    #RegulatoryOwner;
+    #TechnicalOwner
+  };
+type HealthStatus__30769347 = {#Degraded; #Healthy; #Unhealthy; #Unknown};
+type IdempotencyRecord__762189555 =
+  {
+    completed : Bool;
+    createdAt : Nat64;
+    expiresAt : Nat64;
+    firmId : Text;
+    key : Text;
+    result : Text
+  };
+type IncompleteTask__287417246 =
+  {
+    contextData : Text;
+    description : Text;
+    routeHint : Text;
+    startedAt : Int;
+    taskType : Text
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type InviteRecord__613152130 =
+  {
+    email : Text;
+    expiresAt : Int;
+    firmId : Text;
+    id : Text;
+    invitedBy : Text;
+    name : Text;
+    sentAt : Int;
+    status : InviteStatus__228515589;
+    token : Text
+  };
+type InviteStatus__228515589 = {#Accepted; #Cancelled; #Expired; #Pending};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Message__930086832 = {content : Text; role : Text; timestamp : Int};
+type MigrationEntry__310138212 =
+  {
+    appliedAt : ?Nat64;
+    checksum : Text;
+    description : Text;
+    name : Text;
+    rolledBackAt : ?Nat64;
+    status : MigrationStatus__989179925;
+    version : Nat64
+  };
+type MigrationStatus__989179925 =
+  {#Applied; #Applying; #Failed; #Pending; #RolledBack; #RollingBack};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OnboardingAssignment__360725136 =
+  {
+    assignedAt : Int;
+    assignedBy : Text;
+    employeeId : Text;
+    employeeName : Text;
+    firmId : Text;
+    id : Text;
+    startDate : Text;
+    status : Text;
+    tasks : [AssignedTask__979164684];
+    templateId : Text
+  };
+type OnboardingTaskTemplate__392164954 =
+  {
+    category : Text;
+    description : Text;
+    dueDaysFromStart : Nat;
+    id : Text;
+    title : Text
+  };
+type OnboardingTemplate__830125033 =
+  {
+    createdAt : Int;
+    createdBy : Text;
+    description : Text;
+    firmId : Text;
+    id : Text;
+    isArchived : Bool;
+    name : Text;
+    taskTemplates : [OnboardingTaskTemplate__392164954]
+  };
+type PTOBalance__1829247 =
+  {
+    annualAllotment : Float;
+    employeeId : Text;
+    pendingDays : Float;
+    remainingDays : Float;
+    usedDays : Float;
+    year : Nat
+  };
+type PTORequest__1044445721 =
+  {
+    createdAt : Int;
+    days : Float;
+    employeeId : Text;
+    employeeName : Text;
+    endDate : Text;
+    firmId : Text;
+    id : Text;
+    managerId : ?Text;
+    managerName : ?Text;
+    notes : ?Text;
+    ptoType : PTOType__538349717;
+    startDate : Text;
+    status : PTOStatus__12428063
+  };
+type PTOStatus__12428063 = {#Approved; #Rejected; #Submitted};
+type PTOType__538349717 =
+  {
+    #Bereavement;
+    #JuryDuty;
+    #Other;
+    #ParentalLeave;
+    #PersonalDay;
+    #Sabbatical;
+    #SickLeave;
+    #UnpaidLeave;
+    #Vacation
+  };
+type PlaybookEntry__147301566 =
+  {
+    action : Text;
+    approverRole : ?Text;
+    createdAt : Int;
+    createdBy : Text;
+    createdByName : Text;
+    firmId : Text;
+    id : Text;
+    riskFlags : [Text];
+    status : EntryStatus__360940289;
+    template : Text;
+    updatedAt : Int;
+    version : Nat;
+    workflowId : Text;
+    workflowName : Text
+  };
+type PlaybookHistory__631918039 =
+  {
+    action : Text;
+    changedAt : Int;
+    changedBy : Text;
+    entryId : Text;
+    version : Nat
+  };
+type Project__927080995 =
+  {
+    budget : Float;
+    clientName : Text;
+    contractHours : Float;
+    createdAt : Int;
+    endDate : Text;
+    firmId : Text;
+    id : Text;
+    isArchived : Bool;
+    managerId : Text;
+    name : Text;
+    projectType : ?Text;
+    startDate : Text;
+    status : Text
+  };
+type ResourceAllocation__726889194 =
+  {
+    allocatedHours : Float;
+    createdAt : Int;
+    createdBy : Text;
+    endDate : ?Int;
+    firmId : Text;
+    id : Text;
+    isArchived : Bool;
+    notes : Text;
+    projectId : Text;
+    role : Text;
+    startDate : Int;
+    updatedAt : Int;
+    userId : Text;
+    weeklyCapHours : Float
+  };
+type RollbackToken__721820229 =
+  {
+    actorId : Text;
+    afterState : Text;
+    beforeState : Text;
+    entityId : Text;
+    entityType : Text;
+    expiresAt : Int;
+    isUsed : Bool;
+    timestamp : Int;
+    tokenId : Text;
+    workflowId : Text
+  };
+type Scenario__109296768 =
+  {
+    baselineDate : Text;
+    changes : Text;
+    createdAt : Int;
+    createdBy : Text;
+    description : Text;
+    firmId : Text;
+    id : Text;
+    isArchived : Bool;
+    name : Text;
+    results : Text;
+    riskScore : Nat;
+    status : Text;
+    updatedAt : Int
+  };
+type SnapshotType__585972580 = {#Full; #Incremental; #Manual};
+type Snapshot__575873427 =
+  {
+    checksum : Text;
+    createdAt : Nat64;
+    data : Text;
+    firmId : Text;
+    id : Text;
+    restoredAt : ?Nat64;
+    sequenceNumber : Nat64;
+    snapshotType : SnapshotType__585972580
+  };
+type SopCapturePromptState__85705866 =
+  {
+    capturedCount : Nat;
+    firmId : Text;
+    lastCapturedAt : ?Int;
+    lastPromptedAt : ?Int;
+    workflowId : Text
+  };
+type SystemHealth__757774638 =
+  {
+    checkedAt : Nat64;
+    components : [ComponentHealth__947112018];
+    overall : HealthStatus__30769347;
+    uptime : Nat64;
+    version : Text
+  };
+type TimeCategoryEntry__982604827 =
+  {
+    categoryId : Text;
+    createdAt : Int;
+    date : Int;
+    firmId : Text;
+    hours : Float;
+    id : Text;
+    notes : Text;
+    updatedAt : Int;
+    userId : Text;
+    weekNumber : Int;
+    year : Int
+  };
+type TimeCategory__256394943 =
+  {
+    code : Text;
+    color : Text;
+    createdAt : Int;
+    createdBy : Text;
+    description : Text;
+    firmId : Text;
+    icon : Text;
+    id : Text;
+    isActive : Bool;
+    isBillable : Bool;
+    isSystemDefined : Bool;
+    name : Text;
+    updatedAt : Int
+  };
+type TimeEntry__237972912 =
+  {
+    billable : Bool;
+    createdAt : Int;
+    date : Text;
+    description : Text;
+    firmId : Text;
+    hours : Float;
+    id : Text;
+    isArchived : Bool;
+    projectId : Text;
+    status : Text;
+    userId : Text
+  };
+type UserCaraMemory__961055721 =
+  {
+    actionPatterns : [(Text, Nat)];
+    activeWorkflowIntent : ?WorkflowIntentObject__666008254;
+    firmId : Text;
+    incompleteWorkflows : [WorkflowIntentObject__666008254];
+    lastKnownState : Text;
+    lastUsedActionPills : [Text];
+    lastUsedFilters : [(Text, Text)];
+    lastViewedReports : [Text];
+    loginHistory : [Int];
+    preferences : [(Text, Text)];
+    schemaVersion : Nat;
+    userId : Text;
+    workflowHistory : [WorkflowIntentObject__666008254]
+  };
+type UserMemoryRecord__5303137 =
+  {
+    currentSessionStartedAt : Int;
+    firmId : Text;
+    incompleteTasks : [IncompleteTask__287417246];
+    lastLoginAt : ?Int;
+    patterns : UserPattern__340379145;
+    preferences : UserPreferences__456973661;
+    recentActions : [ActionEvent__270318799];
+    role : Text;
+    userId : Text
+  };
+type UserPattern__340379145 =
+  {
+    avgDaysBetweenTimeEntries : ?Nat;
+    lastExpenseSubmit : ?Int;
+    lastLogin : ?Int;
+    lastTimeEntry : ?Int;
+    loginCount : Nat;
+    totalExpensesSubmitted : Nat;
+    totalTimeEntriesSubmitted : Nat;
+    usualTimeEntryDay : ?Nat;
+    usualTimeEntryHour : ?Nat
+  };
+type UserPreferences__387611288 =
+  {
+    caraAutoOpen : Bool;
+    caraAutoOpenBriefing : Bool;
+    defaultView : Text;
+    firmId : Text;
+    language : Text;
+    notificationFrequency : Text;
+    sidebarCollapsed : Bool;
+    theme : Text;
+    updatedAt : Int;
+    userId : Text;
+    visibleHomeCards : [Text]
+  };
+type UserPreferences__456973661 =
+  {caraAIEnabled : Bool; dismissedHints : [Text]; voiceEnabled : Bool};
+type User__3104761 =
+  {
+    createdAt : Int;
+    department : ?Text;
+    email : Text;
+    firmId : Text;
+    hourlyRate : ?Float;
+    id : Text;
+    isActive : Bool;
+    isArchived : Bool;
+    jobTitle : ?Text;
+    name : Text;
+    phone : ?Text;
+    principalId : Text;
+    role : Text;
+    salary : ?Float;
+    skills : [Text];
+    startDate : ?Text;
+    teamIds : [Text]
+  };
+type WorkflowBinding__694386972 =
+  {
+    boundAt : Int;
+    expiresAt : Int;
+    intent : WorkflowIntentObject__666008254;
+    lastActivityAt : Int;
+    sessionId : Text;
+    userId : Text
+  };
+type WorkflowIntentObject__275539741 =
+  {
+    createdAt : Int;
+    currentItemIndex : Nat;
+    expectedInput : Text;
+    firmId : Text;
+    inputs : [(Text, Text)];
+    nextActions : [Text];
+    stateSnapshot : Text;
+    status : Text;
+    stepId : Text;
+    totalItems : Nat;
+    updatedAt : Int;
+    userId : Text;
+    userRole : Text;
+    workflowId : Text
+  };
+type WorkflowIntentObject__666008254 =
+  {
+    collectedInputs : [(Text, Text)];
+    createdAt : Int;
+    lastUpdatedAt : Int;
+    missingInputs : [Text];
+    nextExpectedAction : Text;
+    parentWorkflowId : ?Text;
+    permissions : [Text];
+    requiredInputs : [Text];
+    stateSnapshot : Text;
+    stepIndex : Nat;
+    workflowId : Text
+  };
+type WorkflowNode__414477563 =
+  {
+    apiCalls : [Text];
+    dependentModels : [Text];
+    expectedOutputs : [Text];
+    id : Text;
+    module_ : Text;
+    name : Text;
+    postconditions : [Text];
+    preconditions : [Text];
+    requiredInputs : [Text];
+    rolePermissions : [Text];
+    sideEffects : [Text];
+    uiSurfaces : [Text]
+  };
+actor {
+  stable CARA_VERSION : Text;
+  stable SYSTEM_VERSION : Text;
+  stable TWO_HOURS_NS : Int;
+  stable allocState :
+    {
+      allocations : Map__605269027<Text, ResourceAllocation__726889194>;
+      counter : List__415060402<Nat>
+    };
+  stable approvalRequests :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ApprovalRequest__560428536]];
+      var elementIndex : Nat__490723111
+    };
+  stable auditLogState :
+    {entries : List__415060402<AuditEntry__585553920>; var nextSeq : Nat64};
+  stable caraMemoryState :
+    {
+      caraMemory : Map__605269027<Text, UserCaraMemory__961055721>;
+      firmActivities : List__415060402<FirmActivityEntry__620723777>;
+      firmPatterns : Map__605269027<Text, FirmPattern__264927033>
+    };
+  stable caraState :
+    {conversations : Map__605269027<Text, Conversation__958564668>};
+  stable circuitState :
+    {circuits : Map__605269027<Text, Circuit__1051906412>};
+  stable conflictState :
+    {
+      var conflictCounter : Nat64;
+      conflicts : Map__605269027<Text, Conflict__552239253>;
+      entityVersions : Map__605269027<Text, Nat64>
+    };
+  stable demoAnalyticsState :
+    {
+      events : List__415060402<DemoEvent__89319861>;
+      var nextEventId : Nat;
+      sessions : Map__605269027<Text, DemoSession__532281215>
+    };
+  stable eventLogState :
+    {
+      events : List__415060402<EventEntry__768353580>;
+      idempotencyIndex : Map__605269027<Text, Nat64>;
+      var lastHash : Text;
+      var sequenceCounter : Nat64
+    };
+  stable expenseState :
+    {
+      approvalSteps : List__415060402<ExpenseApprovalStep__1067039935>;
+      expenses : List__415060402<Expense__169745093>;
+      var nextId : Nat;
+      var nextNotifId : Nat;
+      var nextStepId : Nat;
+      notifications : List__415060402<EmailNotification__280416265>
+    };
+  stable featureFlagState :
+    {flags : Map__605269027<Text, FeatureFlag__97822958>};
+  stable firmPlaybookState :
+    {
+      entries : Map__605269027<Text, PlaybookEntry__147301566>;
+      history :
+        Map__605269027<Text, List__415060402<PlaybookHistory__631918039>>;
+      promptState : Map__605269027<Text, SopCapturePromptState__85705866>
+    };
+  stable firmSettingsState :
+    {settings : Map__605269027<Text, FirmSettings__677280948>};
+  stable healthState :
+    {
+      components : List__415060402<ComponentHealth__947112018>;
+      var failedRequests : Nat64;
+      healthHistory : List__415060402<SystemHealth__757774638>;
+      var startTime : Nat64;
+      var totalLatencyNs : Nat64;
+      var totalRequests : Nat64;
+      var version : Text
+    };
+  stable idempotencyState :
+    {registry : Map__605269027<Text, IdempotencyRecord__762189555>};
+  stable inviteState :
+    {
+      byId : Map__605269027<Text, Text>;
+      invites : Map__605269027<Text, InviteRecord__613152130>;
+      var nextId : Nat
+    };
+  stable memoryState :
+    {records : Map__605269027<Text, UserMemoryRecord__5303137>};
+  stable migrationState :
+    {
+      var currentVersion : Nat64;
+      migrations : List__415060402<MigrationEntry__310138212>
+    };
+  stable onboardingState :
+    {
+      assignments : List__415060402<OnboardingAssignment__360725136>;
+      var nextAssignmentId : Nat;
+      var nextTemplateId : Nat;
+      templates : List__415060402<OnboardingTemplate__830125033>
+    };
+  stable projectState : {projects : Map__605269027<Text, Project__927080995>};
+  stable ptoState :
+    {
+      balances : List__415060402<PTOBalance__1829247>;
+      var nextId : Nat;
+      var nextNotifId : Nat;
+      notifications : List__415060402<EmailNotification__24754391>;
+      requests : List__415060402<PTORequest__1044445721>
+    };
+  stable var rollbackTokenCounter : Nat;
+  stable rollbackTokens :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?RollbackToken__721820229]];
+      var elementIndex : Nat__490723111
+    };
+  stable scenarioState :
+    {scenarios : Map__605269027<Text, Scenario__109296768>};
+  stable snapshotState :
+    {
+      var snapshotCounter : Nat64;
+      snapshots : List__415060402<Snapshot__575873427>
+    };
+  stable timeCatState :
+    {
+      categories : Map__605269027<Text, TimeCategory__256394943>;
+      entries : Map__605269027<Text, TimeCategoryEntry__982604827>
+    };
+  stable timeState : {entries : Map__605269027<Text, TimeEntry__237972912>};
+  stable userPrefsState :
+    {preferences : Map__605269027<Text, UserPreferences__387611288>};
+  stable userState : {users : Map__605269027<Text, User__3104761>};
+  stable wioState :
+    {storage : Map__605269027<Text, WorkflowIntentObject__275539741>};
+  stable workflowBindings :
+    {
+      var root : Node__46230540<Text, WorkflowBinding__694386972>;
+      var size : Nat__490723111
+    };
+  stable workflowGraphState :
+    {
+      graph : Map__605269027<Text, WorkflowNode__414477563>;
+      lastUpdated : List__415060402<Int>;
+      version : List__415060402<Nat>
+    }
+};

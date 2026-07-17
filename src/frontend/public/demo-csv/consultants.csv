@@ -1,0 +1,6 @@
+consultant_id,name,title,department,seniority,skills,hourly_rate,weekly_capacity_hours,email
+CONS-001,Alexandra Reid,Principal Consultant,Strategy,Principal,"strategy,leadership,change-management,financial-modeling",285,40,a.reid@example.com
+CONS-002,James Okafor,Senior Consultant,Technology,Senior,"process-design,systems-integration,data-analysis,project-management",195,40,j.okafor@example.com
+CONS-003,Priya Sharma,Consultant,Finance,Mid,"financial-modeling,audit,risk-assessment,excel,power-bi",155,40,p.sharma@example.com
+CONS-004,Tyler Brooks,Consultant,Technology,Mid,"data-analysis,sql,python,power-bi,visualization",155,40,t.brooks@example.com
+CONS-005,Sofia Alvarez,Junior Consultant,Strategy,Junior,"research,presentation,stakeholder-interviews,documentation",115,40,s.alvarez@example.com

@@ -1,0 +1,3 @@
+project_id,project_name,client,status,start_date,end_date,budget_hours,budget_amount,phase,description
+PROJ-MDT,Meridian Digital Transformation,Meridian Consulting Group,active,2026-01-06,2026-07-04,1200,480000,Discovery & Planning,Full digital transformation engagement covering process redesign and technology implementation
+PROJ-AFA,Apex Financial Audit & Strategy,Apex Capital Partners,active,2026-02-02,2026-06-05,640,256000,Fieldwork & Analysis,Financial audit and strategic advisory for mid-market PE-backed portfolio company

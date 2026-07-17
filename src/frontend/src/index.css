@@ -1,0 +1,1193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk";
+    --font-body: "DM Sans";
+    --font-mono: "Geist Mono";
+    --radius: 0.5rem;
+
+    /* ══ CARA Brand Colors ═══════════════════════════════════════════════════ */
+    --cara-green: oklch(62% 0.18 145);
+    --cara-green-bright: oklch(72% 0.22 145);
+    --cara-green-muted: oklch(52% 0.12 145);
+    --cara-green-glow: rgba(34, 197, 94, 0.4);
+
+    /* ══ Surface System ══════════════════════════════════════════════════════ */
+    --surface-overlay: rgba(255, 255, 255, 0.92);
+    --surface-overlay-dark: rgba(15, 23, 42, 0.94);
+    --surface-glass: rgba(255, 255, 255, 0.15);
+    --surface-glass-dark: rgba(255, 255, 255, 0.08);
+    --surface-card: rgba(255, 255, 255, 0.7);
+    --surface-card-hover: rgba(255, 255, 255, 0.9);
+
+    /* ══ Text System ═════════════════════════════════════════════════════════ */
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --text-inverse: #f8fafc;
+    --text-success: #16a34a;
+    --text-warning: #d97706;
+    --text-danger: #dc2626;
+
+    /* ══ Elevation System ════════════════════════════════════════════════════ */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.15), 0 8px 24px rgba(0, 0, 0, 0.08);
+    --shadow-xl: 0 32px 80px rgba(0, 0, 0, 0.2), 0 16px 40px rgba(0, 0, 0, 0.1);
+    --shadow-cara: 0 0 40px rgba(34, 197, 94, 0.25), 0 16px 48px
+      rgba(0, 0, 0, 0.15);
+
+    /* ══ Spacing Scale ═══════════════════════════════════════════════════════ */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+
+    /* ══ Typography Scale ════════════════════════════════════════════════════ */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+
+    /* ══ Border Radius ═══════════════════════════════════════════════════════ */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.5rem;
+    --radius-full: 9999px;
+
+    /* ══ Motion System ═══════════════════════════════════════════════════════ */
+    --duration-instant: 50ms;
+    --duration-fast: 150ms;
+    --duration-normal: 200ms;
+    --duration-slow: 300ms;
+    --duration-slower: 400ms;
+    --duration-slowest: 600ms;
+    --duration-cara-pulse: 2s;
+    --duration-pill-expand: 200ms;
+    --duration-diff-slide: 400ms;
+    --duration-commit-pulse: 600ms;
+    --duration-overlay-fade: 300ms;
+    --easing-default: cubic-bezier(0.4, 0, 0.2, 1);
+    --easing-out: cubic-bezier(0, 0, 0.2, 1);
+    --easing-in: cubic-bezier(0.4, 0, 1, 1);
+    --easing-spring: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    /* ── Light mode (default) ─────────────────────────── */
+    --background: 0.97 0.005 240;
+    --foreground: 0.12 0.01 240;
+    --card: 1 0 0;
+    --card-foreground: 0.12 0.01 240;
+    --popover: 1 0 0;
+    --popover-foreground: 0.12 0.01 240;
+
+    --primary: 0.45 0.16 240;
+    --primary-foreground: 0.98 0.005 240;
+
+    --secondary: 0.92 0.01 240;
+    --secondary-foreground: 0.15 0.01 240;
+    --muted: 0.91 0.006 240;
+    --muted-foreground: 0.45 0.01 240;
+
+    --accent: 0.42 0.15 200;
+    --accent-foreground: 0.98 0.005 200;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.005 0;
+
+    --border: 0.88 0.008 240;
+    --input: 0.88 0.008 240;
+    --ring: 0.45 0.16 240;
+
+    --chart-1: 0.45 0.18 240;
+    --chart-2: 0.52 0.16 200;
+    --chart-3: 0.42 0.14 280;
+    --chart-4: 0.55 0.15 160;
+    --chart-5: 0.48 0.16 180;
+
+    --success: 0.5 0.15 142;
+    --success-foreground: 0.98 0.005 142;
+    --warning: 0.55 0.18 70;
+    --warning-foreground: 0.15 0.008 70;
+    --status-muted: 0.88 0.008 240;
+
+    --sidebar: 0.97 0.002 240;
+    --sidebar-foreground: 0.2 0.01 240;
+    --sidebar-primary: 0.45 0.16 240;
+    --sidebar-primary-foreground: 0.98 0.005 240;
+    --sidebar-accent: 0.92 0.005 240;
+    --sidebar-accent-foreground: 0.2 0.01 240;
+    --sidebar-border: 0.88 0.006 240;
+    --sidebar-ring: 0.45 0.16 240;
+  }
+
+  .dark {
+    /* ── Dark mode ────────────────────────────────────── */
+    --background: 0.12 0.006 240;
+    --foreground: 0.94 0.01 240;
+    --card: 0.18 0.008 240;
+    --card-foreground: 0.94 0.01 240;
+    --popover: 0.18 0.008 240;
+    --popover-foreground: 0.94 0.01 240;
+
+    --primary: 0.62 0.16 240;
+    --primary-foreground: 0.95 0.005 240;
+
+    --secondary: 0.22 0.01 240;
+    --secondary-foreground: 0.92 0.01 240;
+    --muted: 0.25 0.01 240;
+    --muted-foreground: 0.65 0.008 240;
+
+    --accent: 0.68 0.14 180;
+    --accent-foreground: 0.95 0.005 180;
+
+    --destructive: 0.62 0.2 25;
+    --destructive-foreground: 0.95 0.01 25;
+
+    --border: 0.28 0.008 240;
+    --input: 0.28 0.008 240;
+    --ring: 0.68 0.14 180;
+
+    --chart-1: 0.68 0.16 240;
+    --chart-2: 0.75 0.14 200;
+    --chart-3: 0.62 0.12 280;
+    --chart-4: 0.78 0.13 160;
+    --chart-5: 0.68 0.14 180;
+
+    --success: 0.62 0.15 142;
+    --success-foreground: 0.95 0.005 142;
+    --warning: 0.7 0.18 70;
+    --warning-foreground: 0.95 0.005 70;
+    --status-muted: 0.3 0.006 240;
+
+    --sidebar: 0.1 0.005 240;
+    --sidebar-foreground: 0.94 0.01 240;
+    --sidebar-primary: 0.62 0.16 240;
+    --sidebar-primary-foreground: 0.95 0.005 240;
+    --sidebar-accent: 0.22 0.008 240;
+    --sidebar-accent-foreground: 0.88 0.01 240;
+    --sidebar-border: 0.18 0.007 240;
+    --sidebar-ring: 0.68 0.14 180;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+}
+
+@layer utilities {
+  @font-face {
+    font-family: "Space Grotesk";
+    src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "DM Sans";
+    src: url("/assets/fonts/DMSans.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Geist Mono";
+    src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  /* ── Cara Cinematic Motion Constants ─────────────────────────────────────── */
+  /* Duration & easing tokens — see @layer base :root for CSS variable definitions */
+
+  @keyframes pillExpand {
+    from {
+      transform: scale(1);
+      opacity: 1;
+    }
+    to {
+      transform: scale(1.02) translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    }
+  }
+
+  @keyframes diffSlideIn {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes commitPulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 12px rgba(34, 197, 94, 0);
+    }
+  }
+
+  @keyframes highlightFade {
+    0% {
+      background-color: rgba(34, 197, 94, 0.3);
+    }
+    100% {
+      background-color: transparent;
+    }
+  }
+
+  @keyframes pillFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes chipSlideUp {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes successPulse {
+    0% {
+      background-color: rgba(34, 197, 94, 0.3);
+    }
+    60% {
+      background-color: rgba(34, 197, 94, 0.1);
+    }
+    100% {
+      background-color: transparent;
+    }
+  }
+
+  /* ── CARA Floating Icon animations ──────────────────────────────────── */
+  @keyframes cara-orb-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.85;
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes cara-ripple {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  @keyframes cara-gem-spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-pill-fade-up {
+    animation: pillFadeUp 300ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-diff-slide-in {
+    animation: diffSlideIn 400ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-commit-pulse {
+    animation: commitPulse 600ms ease-in-out infinite;
+  }
+
+  .animate-highlight-fade {
+    animation: highlightFade 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-chip-slide-up {
+    animation: chipSlideUp 300ms cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+  }
+
+  .animate-success-pulse {
+    animation: successPulse 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  /* ── Cara AI panel/overlay — always renders in light color scheme ─────── */
+  /* Prevents OS dark-mode from inverting the panel on systems where
+     prefers-color-scheme: dark is active but the app is light-only.        */
+  [data-ocid="cara-ai.panel"],
+  [data-ocid="cara-overlay.panel"] {
+    color-scheme: light;
+  }
+
+  /* Visible text selection inside Cara panels */
+  [data-ocid="cara-ai.panel"] ::selection,
+  [data-ocid="cara-overlay.panel"] ::selection {
+    background-color: rgba(16, 185, 129, 0.22);
+    color: #111827;
+  }
+
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .status-badge {
+    @apply inline-flex items-center gap-1 rounded-sm px-2 py-1 text-xs font-semibold;
+  }
+
+  .status-on-track {
+    @apply bg-success/15 text-success;
+  }
+
+  .status-warning {
+    @apply bg-warning/15 text-warning;
+  }
+
+  .status-critical {
+    @apply bg-destructive/15 text-destructive;
+  }
+
+  .status-alert {
+    @apply bg-destructive/15 text-destructive;
+  }
+
+  .status-neutral {
+    @apply bg-status-muted/30;
+    color: oklch(0.12 0.01 240 / 0.7);
+  }
+
+  .guidance-overlay {
+    @apply rounded-lg border border-accent/30 bg-card shadow-lg;
+    backdrop-filter: blur(8px);
+  }
+
+  .guidance-content {
+    @apply space-y-2 p-3 text-xs leading-relaxed;
+  }
+
+  .allocation-cell-editable {
+    @apply bg-status-muted/20 hover:bg-status-muted/40 transition-smooth cursor-text;
+  }
+
+  .allocation-cell-locked {
+    @apply bg-muted/10 cursor-not-allowed;
+  }
+
+  .budget-progress-bar {
+    @apply h-1 rounded-full bg-muted/30 overflow-hidden;
+  }
+
+  .budget-progress-fill-on-track {
+    @apply h-full bg-success transition-all;
+  }
+
+  .budget-progress-fill-warning {
+    @apply h-full bg-warning transition-all;
+  }
+
+  .budget-progress-fill-critical {
+    @apply h-full bg-destructive transition-all;
+  }
+
+  .budget-progress-fill-success {
+    @apply h-full bg-success transition-all;
+  }
+
+  .budget-progress-fill-alert {
+    @apply h-full bg-destructive transition-all;
+  }
+
+  .runway-indicator {
+    @apply inline-flex items-center gap-1 rounded-sm px-2 py-1 text-xs font-semibold bg-accent/10 text-accent;
+  }
+
+  /* ── Pro Shimmer ──────────────────────────────────────────────────────────── */
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      oklch(0.92 0.006 240 / 0.6) 25%,
+      oklch(0.98 0.003 240 / 0.9) 50%,
+      oklch(0.92 0.006 240 / 0.6) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s infinite;
+    border-radius: 6px;
+  }
+
+  .dark .shimmer {
+    background: linear-gradient(
+      90deg,
+      oklch(0.25 0.02 240 / 0.5) 25%,
+      oklch(0.35 0.04 240 / 0.7) 50%,
+      oklch(0.25 0.02 240 / 0.5) 75%
+    );
+    background-size: 200% 100%;
+  }
+
+  .skeleton-text {
+    height: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .skeleton-title {
+    height: 1.5rem;
+    width: 60%;
+    margin-bottom: 0.75rem;
+  }
+  .skeleton-card {
+    height: 8rem;
+    width: 100%;
+  }
+  .skeleton-row {
+    height: 3rem;
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  .skeleton-chart {
+    height: 12rem;
+    width: 100%;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.4s ease-out forwards;
+  }
+
+  @keyframes countUp {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-count-up {
+    animation: countUp 0.6s ease-out forwards;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════════════
+     PRO NUMBER TYPOGRAPHY SYSTEM
+     Every number in the app renders with Geist Mono — tabular, lining, crisp.
+     Philosophy: body text = DM Sans; display headings = Space Grotesk;
+                 ALL numbers (KPIs, tables, charts, inputs) = Geist Mono.
+     ═══════════════════════════════════════════════════════════════════════════ */
+
+  /* ── 1. Global baseline: tabular lining figures on every element ── */
+  *,
+  *::before,
+  *::after {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* ── 2. Body inherits tabular from the cascade ── */
+  body {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── 3. font-display (Space Grotesk headings) — only text, not numbers ── */
+  .font-display {
+    font-feature-settings: "tnum" 1, "lnum" 1, "kern" 1, "ss01" 1, "cv05" 1;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── 4. font-mono — Geist Mono base class ── */
+  .font-mono {
+    font-family: "Geist Mono", ui-monospace, monospace !important;
+    font-feature-settings: "tnum" 1, "lnum" 1, "zero" 1, "ss01" 1;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* ── 5. tabular-nums — Tailwind utility override with Geist Mono ── */
+  .tabular-nums {
+    font-family: "Geist Mono", ui-monospace, monospace !important;
+    font-feature-settings: "tnum" 1, "lnum" 1, "zero" 1, "ss01" 1;
+    font-variant-numeric: tabular-nums lining-nums !important;
+    letter-spacing: -0.025em;
+  }
+
+  /* ── 6. .num — inline number spans: Bloomberg-grade mono ── */
+  .num {
+    font-family: "Geist Mono", ui-monospace, monospace !important;
+    font-feature-settings: "tnum" 1, "lnum" 1, "kern" 0, "zero" 1, "ss01" 1;
+    font-variant-numeric: tabular-nums lining-nums !important;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    font-size: 0.92em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── 7. .currency — dollar amounts: razor-sharp, financial-grade ── */
+  .currency {
+    font-family: "Geist Mono", ui-monospace, monospace !important;
+    font-feature-settings: "tnum" 1, "lnum" 1, "kern" 0, "zero" 1, "ss01" 1;
+    font-variant-numeric: tabular-nums lining-nums !important;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+    font-size: 0.93em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── 8. .pct — percentage values: tight, authoritative ── */
+  .pct {
+    font-family: "Geist Mono", ui-monospace, monospace !important;
+    font-feature-settings: "tnum" 1, "lnum" 1, "zero" 1, "ss01" 1;
+    font-variant-numeric: tabular-nums lining-nums !important;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    font-size: 0.91em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── 9. .kpi-value — hero large numbers: maximum visual impact ── */
+  .kpi-value {
+    font-family: "Geist Mono", ui-monospace, monospace !important;
+    font-feature-settings: "tnum" 1, "lnum" 1, "kern" 0, "zero" 1, "ss01" 1,
+      "cv08" 1;
+    font-variant-numeric: tabular-nums lining-nums !important;
+    letter-spacing: -0.05em;
+    font-weight: 800;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ── 10. Table cells: always tabular, numeric cells always mono ── */
+  td,
+  th {
+    font-variant-numeric: tabular-nums lining-nums !important;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+
+  /* Right-aligned numeric table cells — full Geist Mono treatment */
+  td.num-cell,
+  .num-cell {
+    font-family: "Geist Mono", ui-monospace, monospace !important;
+    font-feature-settings: "tnum" 1, "lnum" 1, "zero" 1, "ss01" 1;
+    font-variant-numeric: tabular-nums lining-nums !important;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── 11. Recharts: all axis/tick/legend text = Geist Mono, dark ── */
+  .recharts-cartesian-axis-tick text,
+  .recharts-polar-angle-axis-tick text,
+  .recharts-polar-radius-axis-tick text,
+  .recharts-tooltip-item-value,
+  .recharts-tooltip-item-name,
+  .recharts-tooltip-label,
+  .recharts-legend-item-text,
+  .recharts-label,
+  .recharts-text {
+    font-family: "Geist Mono", ui-monospace, monospace !important;
+    font-variant-numeric: tabular-nums lining-nums !important;
+    font-feature-settings: "tnum" 1, "lnum" 1, "zero" 1 !important;
+    letter-spacing: -0.02em !important;
+    fill: oklch(0.22 0.012 240) !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+  }
+
+  /* Recharts tooltip wrapper — clean card, Geist Mono everywhere */
+  .recharts-tooltip-wrapper .recharts-default-tooltip,
+  .recharts-tooltip-wrapper .recharts-default-tooltip * {
+    font-family: "Geist Mono", ui-monospace, monospace !important;
+    font-size: 11px !important;
+    font-variant-numeric: tabular-nums lining-nums !important;
+  }
+  .recharts-tooltip-wrapper .recharts-default-tooltip {
+    background: oklch(var(--card)) !important;
+    border: 1px solid oklch(var(--border)) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
+    padding: 10px 14px !important;
+  }
+  .recharts-tooltip-wrapper .recharts-default-tooltip .recharts-tooltip-label {
+    color: oklch(0.35 0.012 240) !important;
+    font-weight: 600 !important;
+    margin-bottom: 4px !important;
+    fill: unset !important;
+  }
+  .recharts-tooltip-wrapper .recharts-default-tooltip .recharts-tooltip-item {
+    color: oklch(0.18 0.01 240) !important;
+    fill: unset !important;
+    padding: 1px 0 !important;
+  }
+
+  /* ── 12. Badge number pills ── */
+  .badge-num {
+    font-family: "Geist Mono", ui-monospace, monospace !important;
+    font-feature-settings: "tnum" 1, "lnum" 1, "zero" 1, "ss01" 1;
+    font-variant-numeric: tabular-nums lining-nums !important;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── 13. Number inputs — amount, hours, currency fields ── */
+  input[type="number"],
+  input[inputmode="decimal"],
+  input[inputmode="numeric"] {
+    font-family: "Geist Mono", ui-monospace, monospace !important;
+    font-feature-settings: "tnum" 1, "lnum" 1, "zero" 1, "ss01" 1;
+    font-variant-numeric: tabular-nums lining-nums !important;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+
+  /* ── 14. Unread count badges — always mono circle ── */
+  .unread-badge,
+  [data-unread-count] {
+    font-family: "Geist Mono", ui-monospace, monospace !important;
+    font-feature-settings: "tnum" 1, "lnum" 1, "zero" 1;
+    font-variant-numeric: tabular-nums lining-nums !important;
+    font-weight: 700;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── 15. Stat / metric numbers — catch-all for bold large numbers ── */
+  /* Applies Geist Mono to large bold numbers in data/KPI contexts.
+     Heading elements (h1-h4) are explicitly excluded.
+     This catches patterns like: text-2xl font-bold text-foreground {value} */
+  :not(h1):not(h2):not(h3):not(h4):not(h5):not(h6):not(motion\.h1):not(
+      motion\.h2
+    ).text-2xl.font-bold,
+  :not(h1):not(h2):not(h3):not(h4):not(h5):not(h6).text-3xl.font-bold,
+  :not(h1):not(h2):not(h3):not(h4):not(h5):not(h6).text-4xl.font-bold,
+  :not(h1):not(h2):not(h3):not(h4):not(h5):not(h6).text-2xl.font-semibold,
+  :not(h1):not(h2):not(h3):not(h4):not(h5):not(h6).text-3xl.font-semibold,
+  :not(h1):not(h2):not(h3):not(h4):not(h5):not(h6).text-4xl.font-semibold {
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-feature-settings: "tnum" 1, "lnum" 1, "zero" 1, "ss01" 1;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.04em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Exception: semantic heading elements with font-display keep Space Grotesk.
+     Data KPI elements that mistakenly include font-display are overridden by
+     the explicit !important declarations on .kpi-value, .num, .currency, .pct. */
+  h1.font-display,
+  h2.font-display,
+  h3.font-display,
+  h4.font-display,
+  .hero-title {
+    font-family: "Space Grotesk", var(--font-display), serif !important;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── Mobile Nav Drawer ────────────────────────────────────────────────────── */
+  .mobile-nav-drawer {
+    will-change: transform;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ── Safe Area Inset Utilities ────────────────────────────────────────────── */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pl-safe {
+    padding-left: env(safe-area-inset-left);
+  }
+  .pr-safe {
+    padding-right: env(safe-area-inset-right);
+  }
+  .pb-safe-add-4 {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
+  }
+
+  /* ── Mobile Touch Target Enforcement ─────────────────────────────────────── */
+  @media (max-width: 767px) {
+    /* Ensure interactive elements meet 44px minimum touch target */
+    button:not([data-no-touch-expand]),
+    [role="button"]:not([data-no-touch-expand]) {
+      min-height: 44px;
+    }
+
+    /* Improve tap feedback on mobile */
+    a,
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+  }
+
+  /* ── Glassmorphism Cards & Surfaces (CARA only) ───────────────────────────────────────── */
+  .glass-card {
+    @apply bg-white/45 backdrop-blur-lg border border-white/50 rounded-xl shadow-glass transition-smooth;
+  }
+
+  .dark .glass-card {
+    @apply bg-white/10 border border-white/25;
+  }
+
+  .glass-card-sm {
+    @apply bg-white/40 backdrop-blur-md border border-white/45 rounded-lg shadow-glass-sm;
+  }
+
+  .dark .glass-card-sm {
+    @apply bg-white/10 border border-white/20;
+  }
+
+  .glass-border-accent {
+    @apply border-l-4 border-l-accent;
+  }
+
+  /* ── Gradient Overlays ────────────────────────────────────────────────────── */
+  .gradient-primary-subtle {
+    background: linear-gradient(
+      135deg,
+      oklch(0.45 0.16 240 / 0.08) 0%,
+      oklch(0.42 0.15 200 / 0.04) 100%
+    );
+  }
+
+  .gradient-accent-glow {
+    background: radial-gradient(
+      circle at center,
+      oklch(0.42 0.15 200 / 0.15) 0%,
+      oklch(0.42 0.15 200 / 0.02) 100%
+    );
+  }
+
+  /* ── Risk Gauge Animation ─────────────────────────────────────────────────── */
+  .gauge-needle {
+    transform-origin: bottom center;
+    transition: transform 1.2s cubic-bezier(0.4, 0.1, 0.2, 1);
+  }
+
+  .gauge-low {
+    --gauge-angle: -135deg;
+  }
+  .gauge-medium {
+    --gauge-angle: 0deg;
+  }
+  .gauge-high {
+    --gauge-angle: 135deg;
+  }
+
+  .gauge-needle {
+    transform: rotate(var(--gauge-angle, 0deg));
+  }
+
+  /* ── Hero Fade-In ────────────────────────────────────────────────────────────── */
+  .hero-fade {
+    @apply animate-fade-in-up;
+  }
+
+  .hero-delay-1 {
+    animation-delay: 0.1s;
+  }
+  .hero-delay-2 {
+    animation-delay: 0.2s;
+  }
+  .hero-delay-3 {
+    animation-delay: 0.3s;
+  }
+  .hero-delay-4 {
+    animation-delay: 0.4s;
+  }
+
+  /* ── Conversion-Focused Button Styles ────────────────────────────────────── */
+  .btn-cta-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 active:scale-95 transition-all;
+  }
+
+  .btn-cta-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold border-2 border-primary text-primary hover:bg-primary/5 active:scale-95 transition-all;
+  }
+
+  /* ── Org Chart Node ───────────────────────────────────────────────────────── */
+  .org-node {
+    @apply flex items-center justify-center w-20 h-16 rounded-lg border-2 border-primary bg-primary/5 hover:shadow-elevated hover:scale-105 transition-all cursor-pointer;
+  }
+
+  .org-connection {
+    @apply stroke-border stroke-2 fill-none;
+  }
+
+  /* ── Subscription Plan Card ───────────────────────────────────────────────── */
+  .plan-card {
+    @apply p-6 rounded-lg border-2 transition-all hover:shadow-elevated;
+  }
+
+  .plan-card-featured {
+    @apply border-primary shadow-card scale-105;
+    background: linear-gradient(
+      135deg,
+      oklch(0.45 0.16 240 / 0.08) 0%,
+      oklch(0.42 0.15 200 / 0.04) 100%
+    );
+  }
+
+  .plan-card-standard {
+    @apply border-border hover:border-primary/50;
+  }
+
+  /* ── Feature Matrix Grid ──────────────────────────────────────────────────── */
+  .feature-row {
+    @apply flex items-center justify-between py-3 px-4 hover:bg-muted/20 transition-colors;
+    border-bottom: 1px solid oklch(var(--border) / 0.5);
+  }
+
+  .feature-badge {
+    @apply inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-success/15 text-success text-xs font-semibold;
+  }
+
+  /* ── Mobile bottom tab bar safe area ─────────────────────────────────────── */
+  .mobile-nav-drawer {
+    /* Ensure drawer content is above the mobile keyboard on iOS */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* KPI cards: slightly smaller padding on mobile for 2-column fit */
+  @media (max-width: 767px) {
+    [data-ocid^="kpi-"] {
+      padding: 0.875rem;
+    }
+  }
+
+  /* ── Best on Desktop card (complex modules) ──────────────────────────────── */
+  .best-on-desktop-overlay {
+    @apply flex flex-col items-center justify-center text-center gap-4 p-8 rounded-2xl bg-muted/40 border border-border mx-4 my-8;
+  }
+
+  /* ── Mobile table scroll ─────────────────────────────────────────────────── */
+  .table-scroll-mobile {
+    @apply overflow-x-auto -mx-4 px-4;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ── Safe bottom padding for FAB clearance ───────────────────────────────── */
+  .pb-fab-safe {
+    padding-bottom: calc(136px + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 768px) {
+    .pb-fab-safe {
+      padding-bottom: 5rem;
+    }
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════════
+     CARA VISUAL DESIGN SYSTEM — Phase 9
+     Complete token-driven component classes for the Cara intelligence layer.
+     ══════════════════════════════════════════════════════════════════════════ */
+
+  /* ── Glass surfaces ─────────────────────────────────────────────────────── */
+  .cara-glass {
+    background: var(--surface-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .cara-card {
+    background: var(--surface-card);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ── Pill styles ────────────────────────────────────────────────────────── */
+  .cara-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: var(--surface-glass);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--easing-default);
+  }
+
+  .cara-pill:hover {
+    background: var(--surface-card-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cara-pill.selected {
+    background: var(--cara-green);
+    border-color: var(--cara-green);
+    color: white;
+  }
+
+  /* ── Orb — CARA presence indicator ─────────────────────────────────────── */
+  .cara-orb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #4ade80, #22c55e, #15803d);
+    box-shadow: 0 0 12px var(--cara-green-glow);
+    animation: caraOrbPulse var(--duration-cara-pulse) ease-in-out infinite;
+  }
+
+  .cara-orb-lg {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #4ade80, #22c55e, #15803d);
+    box-shadow: 0 0 20px var(--cara-green-glow), 0 0 40px
+      rgba(34, 197, 94, 0.15);
+    animation: caraOrbPulse var(--duration-cara-pulse) ease-in-out infinite;
+  }
+
+  @keyframes caraOrbPulse {
+    0%,
+    100% {
+      box-shadow: 0 0 12px var(--cara-green-glow);
+      transform: scale(1);
+    }
+    50% {
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.6), 0 0 40px
+        rgba(34, 197, 94, 0.2);
+      transform: scale(1.05);
+    }
+  }
+
+  .cara-orb.active,
+  .cara-orb-lg.active {
+    animation-duration: 1s;
+  }
+
+  .cara-orb.success-flash,
+  .cara-orb-lg.success-flash {
+    animation: caraOrbSuccess 0.4s ease-out;
+  }
+
+  @keyframes caraOrbSuccess {
+    0% {
+      box-shadow: 0 0 12px var(--cara-green-glow);
+      transform: scale(1);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(34, 197, 94, 1), 0 0 80px rgba(34, 197, 94, 0.4);
+      transform: scale(1.15);
+    }
+    100% {
+      box-shadow: 0 0 12px var(--cara-green-glow);
+      transform: scale(1);
+    }
+  }
+
+  /* ── Message bubbles ────────────────────────────────────────────────────── */
+  .cara-message-user {
+    align-self: flex-end;
+    background: var(--cara-green);
+    color: white;
+    border-radius: var(--radius-lg) var(--radius-lg) var(--radius-sm)
+      var(--radius-lg);
+    padding: var(--space-3) var(--space-4);
+    max-width: 80%;
+    animation: messageSlideIn var(--duration-normal) var(--easing-out);
+  }
+
+  .cara-message-agent {
+    align-self: flex-start;
+    background: white;
+    color: var(--text-primary);
+    border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg)
+      var(--radius-sm);
+    padding: var(--space-3) var(--space-4);
+    max-width: 90%;
+    box-shadow: var(--shadow-sm);
+    animation: messageSlideIn var(--duration-normal) var(--easing-out);
+  }
+
+  @keyframes messageSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ── Success highlight ──────────────────────────────────────────────────── */
+  .cara-success-pulse {
+    animation: caraSuccessHighlight 1.5s ease-out forwards;
+  }
+
+  @keyframes caraSuccessHighlight {
+    0% {
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+    }
+    30% {
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.4);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
+  }
+
+  /* ── Overlay entrance/exit ──────────────────────────────────────────────── */
+  @keyframes caraOverlayIn {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes caraOverlayOut {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+
+  .cara-overlay-enter {
+    animation: caraOverlayIn var(--duration-normal) var(--easing-out) forwards;
+  }
+
+  .cara-overlay-exit {
+    animation: caraOverlayOut var(--duration-fast) var(--easing-in) forwards;
+  }
+
+  /* ── Chip stagger entrance ──────────────────────────────────────────────── */
+  .cara-chip-enter {
+    animation: chipSlideUp var(--duration-slow) var(--easing-spring) forwards;
+    opacity: 0;
+  }
+
+  .cara-chip-enter:nth-child(1) {
+    animation-delay: 0ms;
+  }
+  .cara-chip-enter:nth-child(2) {
+    animation-delay: 50ms;
+  }
+  .cara-chip-enter:nth-child(3) {
+    animation-delay: 100ms;
+  }
+  .cara-chip-enter:nth-child(4) {
+    animation-delay: 150ms;
+  }
+
+  /* ── CARA Mobile Orb pulsing glow animation (blue/indigo — matches app primary) ── */
+  @keyframes cara-orb-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 20px 6px rgba(79, 70, 229, 0.55), 0 0 40px 12px
+        rgba(59, 130, 246, 0.25), 0 4px 20px rgba(0, 0, 0, 0.4);
+      transform: scale(1);
+    }
+    50% {
+      box-shadow: 0 0 32px 10px rgba(99, 102, 241, 0.75), 0 0 64px 20px
+        rgba(59, 130, 246, 0.35), 0 6px 24px rgba(0, 0, 0, 0.5);
+      transform: scale(1.05);
+    }
+  }
+
+  /* ── Collaborative Surfaces (Teams-style) ─────────────────────────────────────── */
+  .collab-sidebar {
+    @apply bg-sidebar border-r border-sidebar-border text-sidebar-foreground;
+  }
+
+  .collab-thread {
+    @apply bg-background text-foreground border-l border-border;
+  }
+
+  .collab-message-bubble-user {
+    @apply bg-primary text-primary-foreground rounded-lg rounded-tr-sm p-3 max-w-xs shadow-sm;
+  }
+
+  .collab-message-bubble-other {
+    @apply bg-card text-card-foreground rounded-lg rounded-tl-sm p-3 max-w-xs shadow-xs border border-border;
+  }
+
+  .collab-unread-badge {
+    @apply inline-flex items-center justify-center w-5 h-5 rounded-full bg-destructive text-white text-xs font-bold;
+  }
+
+  /* ── Firm Playbook Knowledge Base ────────────────────────────────────────────── */
+  .playbook-section {
+    @apply space-y-1 py-2;
+  }
+
+  .playbook-article {
+    @apply px-4 py-2 rounded-md hover:bg-muted/40 cursor-pointer transition-colors text-sm;
+  }
+
+  .playbook-article-active {
+    @apply bg-primary/10 text-primary font-medium;
+  }
+}

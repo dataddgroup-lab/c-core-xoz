@@ -1,0 +1,25 @@
+{
+  "overview": "C-CORE OS is an industry-neutral professional services platform with CARA, an in-app AI assistant that guides every workflow from intent to canister-committed action. Full HR, onboarding, finance, projects, resources, and time management in a single app.",
+  "features": [
+    "CARA intelligent assistant with step-by-step workflows (time, PTO, expenses, approvals)",
+    "Canister-first data persistence — all writes confirmed by backend before showing success",
+    "Role-based permissions: Admin, Principal, HR, Finance, PM, Staff each see and edit exactly what they need",
+    "HR module with employee records, onboarding templates, and task checklists",
+    "Demo analytics repository tracking how demo users explore the app, with admin dashboard and reset",
+    "Full CARA approval walks loading live from canister — approvals actually disappear after actioning",
+    "Expense submission through CARA with WIO pattern (same as proven time logging and PTO flows)",
+    "Store hydration on startup — Expenses, PTO, and HR tabs always show real data on page load"
+  ],
+  "category": "productivity",
+  "tags": [
+    "professional-services",
+    "project-management",
+    "hr",
+    "time-tracking",
+    "ai-assistant",
+    "canister-first",
+    "onboarding",
+    "demo-analytics"
+  ],
+  "last_updated": "2026-04-20T23:10:32.700Z"
+}

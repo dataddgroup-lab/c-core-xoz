@@ -1,0 +1,12 @@
+milestone_id,project_id,milestone_name,due_date,status,owner_consultant_id,deliverable,notes
+MILE-001,PROJ-MDT,Kickoff & Stakeholder Alignment,2026-01-16,completed,CONS-001,Kickoff presentation and RACI matrix,Completed on time
+MILE-002,PROJ-MDT,Current State Assessment,2026-02-13,completed,CONS-002,Current state report and gap analysis,Delivered with minor delays
+MILE-003,PROJ-MDT,Future State Design,2026-03-13,in_progress,CONS-002,Future state blueprint and process maps,On track
+MILE-004,PROJ-MDT,Technology Selection & Roadmap,2026-04-10,upcoming,CONS-004,Vendor evaluation matrix and tech roadmap,Not started
+MILE-005,PROJ-MDT,Implementation Phase 1,2026-05-22,upcoming,CONS-002,Pilot rollout - Finance & HR workstreams,Not started
+MILE-006,PROJ-MDT,Final Delivery & Handover,2026-07-04,upcoming,CONS-001,Final report executive presentation and handover pack,Not started
+MILE-007,PROJ-AFA,Audit Planning & Scoping,2026-02-13,completed,CONS-003,Audit plan and risk assessment matrix,Completed on time
+MILE-008,PROJ-AFA,Fieldwork Complete,2026-03-27,completed,CONS-003,Fieldwork findings memo,Completed - 2 issues flagged
+MILE-009,PROJ-AFA,Interim Findings Presentation,2026-04-17,in_progress,CONS-001,Interim findings deck for CFO,In review
+MILE-010,PROJ-AFA,Strategic Recommendations Draft,2026-05-08,upcoming,CONS-002,Strategic options memo,Not started
+MILE-011,PROJ-AFA,Final Audit Report & Strategy,2026-06-05,upcoming,CONS-001,Final audit report and strategic roadmap,Not started

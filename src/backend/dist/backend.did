@@ -1,0 +1,2077 @@
+type WriteResult = 
+ variant {
+   err: record {
+          canRetry: bool;
+          code: text;
+          message: text;
+        };
+   ok: record {
+         auditId: text;
+         id: text;
+         rollbackTokenId: text;
+         timestamp: nat;
+       };
+ };
+type WorkflowNode = 
+ record {
+   apiCalls: vec text;
+   dependentModels: vec text;
+   expectedOutputs: vec text;
+   id: text;
+   module: text;
+   name: text;
+   postconditions: vec text;
+   preconditions: vec text;
+   requiredInputs: vec text;
+   rolePermissions: vec text;
+   sideEffects: vec text;
+   uiSurfaces: vec text;
+ };
+type WorkflowIntentObject__1 = 
+ record {
+   collectedInputs: vec record {
+                          text;
+                          text;
+                        };
+   createdAt: int;
+   lastUpdatedAt: int;
+   missingInputs: vec text;
+   nextExpectedAction: text;
+   parentWorkflowId: opt text;
+   permissions: vec text;
+   requiredInputs: vec text;
+   stateSnapshot: text;
+   stepIndex: nat;
+   workflowId: text;
+ };
+type WorkflowIntentObject = 
+ record {
+   createdAt: int;
+   currentItemIndex: nat;
+   expectedInput: text;
+   firmId: text;
+   inputs: vec record {
+                 text;
+                 text;
+               };
+   nextActions: vec text;
+   stateSnapshot: text;
+   status: text;
+   stepId: text;
+   totalItems: nat;
+   updatedAt: int;
+   userId: text;
+   userRole: text;
+   workflowId: text;
+ };
+type WorkflowGraph = 
+ record {
+   lastUpdated: int;
+   nodes: vec WorkflowNode;
+   version: nat;
+ };
+type WorkflowBinding = 
+ record {
+   boundAt: int;
+   expiresAt: int;
+   intent: WorkflowIntentObject__1;
+   lastActivityAt: int;
+   sessionId: text;
+   userId: text;
+ };
+type VersionCheck = 
+ record {
+   hasConflict: bool;
+   serverVersion: nat64;
+ };
+type VerifyResult = 
+ record {
+   checksum: text;
+   expectedChecksum: text;
+   valid: bool;
+ };
+type ValidationResult = 
+ record {
+   errors: vec ValidationError;
+   isValid: bool;
+   warnings: vec text;
+ };
+type ValidationError = 
+ record {
+   code: text;
+   field: text;
+   message: text;
+ };
+type UserView = 
+ record {
+   createdAt: int;
+   department: opt text;
+   email: text;
+   firmId: text;
+   hourlyRate: opt float64;
+   id: text;
+   isActive: bool;
+   isArchived: bool;
+   jobTitle: opt text;
+   name: text;
+   phone: opt text;
+   principalId: text;
+   role: text;
+   salary: opt float64;
+   skills: vec text;
+   startDate: opt text;
+   teamIds: vec text;
+ };
+type UserPreferences__1 = 
+ record {
+   caraAIEnabled: bool;
+   dismissedHints: vec text;
+   voiceEnabled: bool;
+ };
+type UserPreferences = 
+ record {
+   caraAutoOpen: bool;
+   caraAutoOpenBriefing: bool;
+   defaultView: text;
+   firmId: text;
+   language: text;
+   notificationFrequency: text;
+   sidebarCollapsed: bool;
+   theme: text;
+   updatedAt: int;
+   userId: text;
+   visibleHomeCards: vec text;
+ };
+type UserPattern = 
+ record {
+   avgDaysBetweenTimeEntries: opt nat;
+   lastExpenseSubmit: opt int;
+   lastLogin: opt int;
+   lastTimeEntry: opt int;
+   loginCount: nat;
+   totalExpensesSubmitted: nat;
+   totalTimeEntriesSubmitted: nat;
+   usualTimeEntryDay: opt nat;
+   usualTimeEntryHour: opt nat;
+ };
+type UserMemoryRecord = 
+ record {
+   currentSessionStartedAt: int;
+   firmId: text;
+   incompleteTasks: vec IncompleteTask;
+   lastLoginAt: opt int;
+   patterns: UserPattern;
+   preferences: UserPreferences__1;
+   recentActions: vec ActionEvent;
+   role: text;
+   userId: text;
+ };
+type UserFieldUpdates = 
+ record {
+   department: opt text;
+   email: opt text;
+   hourlyRate: opt opt float64;
+   isActive: opt bool;
+   jobTitle: opt text;
+   name: opt text;
+   phone: opt text;
+   role: opt text;
+   salary: opt opt float64;
+   skills: opt vec text;
+   startDate: opt text;
+   teamIds: opt vec text;
+ };
+type UserCaraMemory = 
+ record {
+   actionPatterns: vec record {
+                         text;
+                         nat;
+                       };
+   activeWorkflowIntent: opt WorkflowIntentObject__1;
+   firmId: text;
+   incompleteWorkflows: vec WorkflowIntentObject__1;
+   lastKnownState: text;
+   lastUsedActionPills: vec text;
+   lastUsedFilters: vec record {
+                          text;
+                          text;
+                        };
+   lastViewedReports: vec text;
+   loginHistory: vec int;
+   preferences: vec record {
+                      text;
+                      text;
+                    };
+   schemaVersion: nat;
+   userId: text;
+   workflowHistory: vec WorkflowIntentObject__1;
+ };
+type User = 
+ record {
+   createdAt: int;
+   department: opt text;
+   email: text;
+   firmId: text;
+   hourlyRate: opt float64;
+   id: text;
+   isActive: bool;
+   isArchived: bool;
+   jobTitle: opt text;
+   name: text;
+   phone: opt text;
+   principalId: text;
+   role: text;
+   salary: opt float64;
+   skills: vec text;
+   startDate: opt text;
+   teamIds: vec text;
+ };
+type TimeEntry = 
+ record {
+   billable: bool;
+   createdAt: int;
+   date: text;
+   description: text;
+   firmId: text;
+   hours: float64;
+   id: text;
+   isArchived: bool;
+   projectId: text;
+   status: text;
+   userId: text;
+ };
+type TimeCategoryEntry = 
+ record {
+   categoryId: text;
+   createdAt: int;
+   date: int;
+   firmId: text;
+   hours: float64;
+   id: text;
+   notes: text;
+   updatedAt: int;
+   userId: text;
+   weekNumber: int;
+   year: int;
+ };
+type TimeCategory = 
+ record {
+   code: text;
+   color: text;
+   createdAt: int;
+   createdBy: text;
+   description: text;
+   firmId: text;
+   icon: text;
+   id: text;
+   isActive: bool;
+   isBillable: bool;
+   isSystemDefined: bool;
+   name: text;
+   updatedAt: int;
+ };
+type SystemStatus = 
+ record {
+   circuitBreakers: vec CircuitBreakerStatus;
+   eventLogSequence: nat64;
+   health: SystemHealth;
+   migrationVersion: nat64;
+   uptime: nat64;
+   version: text;
+ };
+type SystemHealth = 
+ record {
+   checkedAt: nat64;
+   components: vec ComponentHealth;
+   overall: HealthStatus;
+   uptime: nat64;
+   version: text;
+ };
+type Stats = 
+ record {
+   activeKeys: nat;
+   expiredKeys: nat;
+   totalKeys: nat;
+ };
+type SnapshotType = 
+ variant {
+   Full;
+   Incremental;
+   Manual;
+ };
+type Snapshot = 
+ record {
+   checksum: text;
+   createdAt: nat64;
+   data: text;
+   firmId: text;
+   id: text;
+   restoredAt: opt nat64;
+   sequenceNumber: nat64;
+   snapshotType: SnapshotType;
+ };
+type SchemaVerifyResult = 
+ record {
+   allPresent: bool;
+   expectedVars: vec text;
+   report: text;
+   schemaVersion: text;
+ };
+type Scenario = 
+ record {
+   baselineDate: text;
+   changes: text;
+   createdAt: int;
+   createdBy: text;
+   description: text;
+   firmId: text;
+   id: text;
+   isArchived: bool;
+   name: text;
+   results: text;
+   riskScore: nat;
+   status: text;
+   updatedAt: int;
+ };
+type RollbackToken = 
+ record {
+   actorId: text;
+   afterState: text;
+   beforeState: text;
+   entityId: text;
+   entityType: text;
+   expiresAt: int;
+   isUsed: bool;
+   timestamp: int;
+   tokenId: text;
+   workflowId: text;
+ };
+type Result_4 = 
+ variant {
+   err: text;
+   ok: nat64;
+ };
+type Result_3 = 
+ variant {
+   err: text;
+   ok: nat;
+ };
+type Result_2 = 
+ variant {
+   err: text;
+   ok: opt Conflict;
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok;
+ };
+type ResourceAllocation = 
+ record {
+   allocatedHours: float64;
+   createdAt: int;
+   createdBy: text;
+   endDate: opt int;
+   firmId: text;
+   id: text;
+   isArchived: bool;
+   notes: text;
+   projectId: text;
+   role: text;
+   startDate: int;
+   updatedAt: int;
+   userId: text;
+   weeklyCapHours: float64;
+ };
+type ProjectSummary = 
+ record {
+   allocatedHours: float64;
+   billableHours: float64;
+   budget: float64;
+   budgetHealthStatus: text;
+   budgetUtilization: float64;
+   contractHours: float64;
+   hoursUtilization: float64;
+   projectId: text;
+   projectName: text;
+   totalExpenses: float64;
+   totalLoggedHours: float64;
+ };
+type ProjectBudgetStatus = 
+ record {
+   budgetHealthStatus: text;
+   contractHours: float64;
+   projectId: text;
+   remainingAllocatedHours: float64;
+   remainingContractHours: float64;
+   runwayDays: float64;
+   totalAllocatedHours: float64;
+   totalLoggedHours: float64;
+   utilizationPct: float64;
+ };
+type ProjectActuals = 
+ record {
+   billableHours: float64;
+   nonBillableHours: float64;
+   projectId: text;
+   totalHours: float64;
+ };
+type Project = 
+ record {
+   budget: float64;
+   clientName: text;
+   contractHours: float64;
+   createdAt: int;
+   endDate: text;
+   firmId: text;
+   id: text;
+   isArchived: bool;
+   managerId: text;
+   name: text;
+   projectType: opt text;
+   startDate: text;
+   status: text;
+ };
+type PlaybookHistory = 
+ record {
+   action: text;
+   changedAt: int;
+   changedBy: text;
+   entryId: text;
+   version: nat;
+ };
+type PlaybookEntry = 
+ record {
+   action: text;
+   approverRole: opt text;
+   createdAt: int;
+   createdBy: text;
+   createdByName: text;
+   firmId: text;
+   id: text;
+   riskFlags: vec text;
+   status: EntryStatus;
+   template: text;
+   updatedAt: int;
+   version: nat;
+   workflowId: text;
+   workflowName: text;
+ };
+type PermissionCheck = 
+ record {
+   action: text;
+   entityId: opt text;
+   firmId: text;
+   userId: text;
+   userRole: text;
+ };
+type PendingApprovals = 
+ record {
+   expenses: vec Expense;
+   ptoRequests: vec PTORequest;
+ };
+type PTOType = 
+ variant {
+   Bereavement;
+   JuryDuty;
+   Other;
+   ParentalLeave;
+   PersonalDay;
+   Sabbatical;
+   SickLeave;
+   UnpaidLeave;
+   Vacation;
+ };
+type PTOStatus = 
+ variant {
+   Approved;
+   Rejected;
+   Submitted;
+ };
+type PTORequest = 
+ record {
+   createdAt: int;
+   days: float64;
+   employeeId: text;
+   employeeName: text;
+   endDate: text;
+   firmId: text;
+   id: text;
+   managerId: opt text;
+   managerName: opt text;
+   notes: opt text;
+   ptoType: PTOType;
+   startDate: text;
+   status: PTOStatus;
+ };
+type PTOBalance = 
+ record {
+   annualAllotment: float64;
+   employeeId: text;
+   pendingDays: float64;
+   remainingDays: float64;
+   usedDays: float64;
+   year: nat;
+ };
+type OnboardingTemplate = 
+ record {
+   createdAt: int;
+   createdBy: text;
+   description: text;
+   firmId: text;
+   id: text;
+   isArchived: bool;
+   name: text;
+   taskTemplates: vec OnboardingTaskTemplate;
+ };
+type OnboardingTaskTemplate = 
+ record {
+   category: text;
+   description: text;
+   dueDaysFromStart: nat;
+   id: text;
+   title: text;
+ };
+type OnboardingAssignment = 
+ record {
+   assignedAt: int;
+   assignedBy: text;
+   employeeId: text;
+   employeeName: text;
+   firmId: text;
+   id: text;
+   startDate: text;
+   status: text;
+   tasks: vec AssignedTask;
+   templateId: text;
+ };
+type MigrationStatus = 
+ variant {
+   Applied;
+   Applying;
+   Failed;
+   Pending;
+   RolledBack;
+   RollingBack;
+ };
+type MigrationReport = 
+ record {
+   appliedMigrations: nat;
+   currentVersion: nat64;
+   latestMigrationDescription: text;
+   latestMigrationName: text;
+   reportText: text;
+   totalMigrations: nat;
+ };
+type MigrationEntry = 
+ record {
+   appliedAt: opt nat64;
+   checksum: text;
+   description: text;
+   name: text;
+   rolledBackAt: opt nat64;
+   status: MigrationStatus;
+   version: nat64;
+ };
+type Metrics = 
+ record {
+   avgLatencyNs: nat64;
+   failedRequests: nat64;
+   totalRequests: nat64;
+   uptime: nat64;
+ };
+type Message = 
+ record {
+   content: text;
+   role: text;
+   timestamp: int;
+ };
+type MemoryEvolutionPhase = 
+ record {
+   activatedAt: opt int;
+   description: text;
+   features: vec text;
+   isActive: bool;
+   name: text;
+   phase: nat;
+ };
+type IntegrityReport = 
+ record {
+   hashChainValid: bool;
+   sequenceGaps: vec nat64;
+   totalEvents: nat;
+ };
+type IncompleteTask = 
+ record {
+   contextData: text;
+   description: text;
+   routeHint: text;
+   startedAt: int;
+   taskType: text;
+ };
+type HealthStatus = 
+ variant {
+   Degraded;
+   Healthy;
+   Unhealthy;
+   Unknown;
+ };
+type GovernanceRole = 
+ variant {
+   CanaryApprover;
+   ComplianceOfficer;
+   ExecutiveApprover;
+   FinanceController;
+   HRAdmin;
+   ProjectDirector;
+   RegulatoryOwner;
+   TechnicalOwner;
+ };
+type FirmSettings = 
+ record {
+   approvalChain: ApprovalChain;
+   auditLogRetentionDays: nat;
+   caraMemoryEnabled: bool;
+   currency: text;
+   enabledModules: vec text;
+   firmId: text;
+   firmName: text;
+   fiscalYearStart: text;
+   industry: text;
+   supportEmail: text;
+   timezone: text;
+   updatedAt: int;
+   updatedBy: text;
+ };
+type FirmPattern = 
+ record {
+   averageApprovalTime: nat;
+   firmId: text;
+   lastUpdated: int;
+   mostUsedModules: vec text;
+   peakActivityHour: nat;
+   topWorkflowsByRole: vec record {
+                             text;
+                             vec text;
+                           };
+   workflowCompletionRate: nat;
+ };
+type FeatureFlag = 
+ record {
+   createdAt: nat64;
+   description: text;
+   enabled: bool;
+   enabledForFirms: vec text;
+   enabledForRoles: vec text;
+   name: text;
+   rolloutPercent: nat;
+   updatedAt: nat64;
+ };
+type ExpenseStatus = 
+ variant {
+   Draft;
+   FinanceRecorded;
+   ManagerApproved;
+   ManagerRejected;
+   Submitted;
+ };
+type ExpenseCategory = 
+ variant {
+   AccommodationLodging;
+   ClientEntertainment;
+   Communications;
+   ConferenceEvents;
+   Equipment;
+   EquipmentSupplies;
+   Meals;
+   MealsEntertainment;
+   Miscellaneous;
+   Other;
+   PrintingMaterials;
+   ProfessionalDevelopment;
+   Software;
+   SoftwareSubscriptions;
+   Supplies;
+   Travel;
+   TravelTransportation;
+ };
+type ExpenseApprovalStep = 
+ record {
+   approver: opt text;
+   approverName: opt text;
+   expenseId: text;
+   id: text;
+   notes: opt text;
+   status: ApprovalStepStatus;
+   stepType: ApprovalStepType;
+   timestamp: int;
+ };
+type Expense = 
+ record {
+   amount: float64;
+   category: ExpenseCategory;
+   createdAt: int;
+   description: text;
+   employeeId: text;
+   employeeName: text;
+   firmId: text;
+   id: text;
+   projectId: opt text;
+   receiptUrl: opt text;
+   status: ExpenseStatus;
+   submittedAt: opt int;
+ };
+type EventType = 
+ variant {
+   AccountingEntry;
+   BillingEvent;
+   ExpenseEntry;
+   InvoiceEvent;
+   PayrollEvent;
+   ProjectUpdate;
+   SystemEvent;
+   TimeEntry;
+   UserAction;
+ };
+type EventEntry = 
+ record {
+   entityId: text;
+   entityType: text;
+   eventType: EventType;
+   firmId: text;
+   hash: text;
+   id: text;
+   idempotencyKey: text;
+   payload: text;
+   previousHash: text;
+   principalId: text;
+   sequenceNumber: nat64;
+   timestamp: nat64;
+   version: nat64;
+ };
+type EntryStatus = 
+ variant {
+   active;
+   archived;
+ };
+type EmailNotification = 
+ record {
+   body: text;
+   id: text;
+   relatedId: text;
+   relatedType: text;
+   sentAt: int;
+   subject: text;
+   toEmail: text;
+   toName: text;
+ };
+type DemoSession = 
+ record {
+   actionCount: nat;
+   featuresExplored: vec text;
+   firmId: text;
+   id: text;
+   lastActiveAt: int;
+   pageCount: nat;
+   startedAt: int;
+   userId: text;
+ };
+type DemoAnalyticsSummary = 
+ record {
+   featuresExplored: vec text;
+   topPages: vec record {
+                   text;
+                   nat;
+                 };
+   totalEvents: nat;
+   totalSessions: nat;
+   uniqueUsers: nat;
+ };
+type DashboardKPIs = 
+ record {
+   activeProjects: nat;
+   firmId: text;
+   overBudgetProjects: nat;
+   pendingExpensesCount: nat;
+   pendingPTOCount: nat;
+   totalBillableHours: float64;
+   totalExpensesPending: float64;
+   totalLoggedHoursThisWeek: float64;
+   totalProjects: nat;
+ };
+type ConsistencyReport = 
+ record {
+   appliedCount: nat;
+   currentVersion: nat64;
+   failedCount: nat;
+   pendingCount: nat;
+ };
+type ConflictType = 
+ variant {
+   ConcurrentEdit;
+   DeletedEntity;
+   DuplicateCreate;
+   StaleWrite;
+   VersionMismatch;
+ };
+type ConflictStatus = 
+ variant {
+   AutoResolved;
+   Escalated;
+   ManuallyResolved;
+   Pending;
+ };
+type ConflictResolution = 
+ variant {
+   ClientWins;
+   ManualResolution;
+   Merged;
+   ServerWins;
+ };
+type Conflict = 
+ record {
+   clientData: text;
+   clientVersion: nat64;
+   conflictType: ConflictType;
+   detectedAt: nat64;
+   entityId: text;
+   entityType: text;
+   firmId: text;
+   id: text;
+   resolution: opt ConflictResolution;
+   resolvedAt: opt nat64;
+   serverData: text;
+   serverVersion: nat64;
+   status: ConflictStatus;
+ };
+type ComponentHealth = 
+ record {
+   lastChecked: nat64;
+   latencyNs: opt nat64;
+   message: text;
+   name: text;
+   status: HealthStatus;
+ };
+type CompletenessReport = 
+ record {
+   entryCount: nat;
+   gaps: vec nat64;
+   integrityValid: bool;
+ };
+type CircuitState = 
+ variant {
+   Closed;
+   HalfOpen;
+   Open;
+ };
+type CircuitBreakerStatus = 
+ record {
+   failureCount: nat;
+   lastFailureAt: opt nat64;
+   name: text;
+   openedAt: opt nat64;
+   state: CircuitState;
+   successCount: nat;
+   totalFailures: nat64;
+   totalRequests: nat64;
+ };
+type CircuitBreakerConfig = 
+ record {
+   failureThreshold: nat;
+   name: text;
+   successThreshold: nat;
+   timeoutNs: nat64;
+ };
+type CheckResult = 
+ record {
+   existingResult: opt text;
+   status: variant {
+             Duplicate;
+             New;
+           };
+ };
+type CategorySummary = 
+ record {
+   billableHours: float64;
+   categoryId: text;
+   categoryName: text;
+   entryCount: nat;
+   nonBillableHours: float64;
+   totalHours: float64;
+ };
+type BriefingData = 
+ record {
+   hoursSinceLastLogin: opt nat;
+   incompleteTasks: vec IncompleteTask;
+   isFirstLogin: bool;
+   patterns: UserPattern;
+   preferences: UserPreferences__1;
+ };
+type AuditEntry = 
+ record {
+   action: AuditAction;
+   actorPrincipal: text;
+   actorRole: text;
+   after: opt text;
+   before: opt text;
+   firmId: text;
+   id: text;
+   ipHint: text;
+   sessionId: text;
+   targetEntity: text;
+   targetId: text;
+   timestamp: nat64;
+ };
+type AuditAction = 
+ variant {
+   BillingAction;
+   Create;
+   Delete;
+   Export;
+   Import;
+   Login;
+   Logout;
+   PayrollAction;
+   PermissionChange;
+   SettingsChange;
+   Update;
+ };
+type AssignedTask = 
+ record {
+   completedAt: opt int;
+   completedBy: opt text;
+   description: text;
+   dueDate: text;
+   id: text;
+   status: text;
+   templateTaskId: text;
+   title: text;
+ };
+type ApprovalStepType = 
+ variant {
+   FinanceRecording;
+   ManagerReview;
+   Submitted;
+ };
+type ApprovalStepStatus = 
+ variant {
+   Approved;
+   Pending;
+   Rejected;
+ };
+type ApprovalRequest = 
+ record {
+   afterState: text;
+   approvals: vec record {
+                    text;
+                    int;
+                  };
+   auditId: text;
+   beforeState: text;
+   caraWorkflowId: text;
+   createdAt: int;
+   entityId: text;
+   entityType: text;
+   expiresAt: int;
+   initiatorId: text;
+   initiatorRole: text;
+   rejections: vec record {
+                     text;
+                     text;
+                     int;
+                   };
+   requestId: text;
+   requestedGate: ApprovalGate;
+   requiredRoles: vec GovernanceRole;
+   status: variant {
+             Approved;
+             Expired;
+             Pending;
+             Rejected;
+           };
+   workflowId: text;
+ };
+type ApprovalGate = 
+ variant {
+   CanaryDeploymentGate;
+   FinalCommitGate;
+   MultiStepChain;
+   PreCommitReview;
+   RoleBasedApproval;
+ };
+type ApprovalChain = 
+ record {
+   expenseThreshold: nat;
+   ptoApprovalRole: text;
+   requireReceiptAbove: nat;
+ };
+type AllocationSummary = 
+ record {
+   allocatedHours: float64;
+   loggedHours: float64;
+   projectId: text;
+   remainingHours: float64;
+   userId: text;
+   utilizationPct: float64;
+   weeklyCapHours: float64;
+ };
+type ActionEvent = 
+ record {
+   actionType: text;
+   dayOfWeek: nat;
+   hourOfDay: nat;
+   timestamp: int;
+ };
+service : {
+  /// Move the active workflow to incompleteWorkflows (abandon without commit).
+  abandonWorkflow: (userId: text) -> ();
+  /// Accept an invite — marks it as accepted.
+  acceptInvite: (token: text, firstName: text, lastName: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  /// Activate a memory phase — Admin only. Phase 5 requires explicit activation.
+  /// Currently phases 1-4 are always active; only phase 5 can be toggled.
+  activateMemoryPhase: (_phase: nat) -> (WriteResult);
+  /// Analyse a user's behavioural patterns. Returns top actions, peak hours,
+  /// common projects, incomplete workflow count, days since last login, and frequency label.
+  analyzeUserPatterns: (userId: text) ->
+   (record {
+      commonProjects: vec text;
+      daysSinceLastLogin: opt nat;
+      incompleteWorkflowCount: nat;
+      loginFrequency: text;
+      peakHours: vec nat;
+      topActions: vec record {
+                        text;
+                        nat;
+                      };
+    });
+  appendEvent: (event: EventEntry) -> (Result_4);
+  applyMigration: (version: nat64) -> (Result);
+  approveExpenseByManager: (id: text, approverId: text, approverName: 
+   text, notes: opt text, employeeEmail: text, employeeName: text,
+   callerRole: text) -> (variant {
+                           err: text;
+                           ok: Expense;
+                         });
+  /// Approve an expense (manager or finance step) with full audit trail.
+  /// callerRole is forwarded to Expenses.approveByManager so the admin bypass fires correctly.
+  approveExpenseVerified: (id: text, step: variant {
+                                             finance;
+                                             manager;
+                                           }, approverId: text, approverName:
+   text, notes: opt text, employeeEmail: text, employeeName: text, firmId:
+   text, callerRole: text) -> (WriteResult);
+  /// Approve or reject a PTO request with full audit trail.
+  /// callerRole is forwarded so the admin bypass in PTO.approve fires correctly.
+  approveOrRejectPTOVerified: (id: text, action: variant {
+                                                   approve;
+                                                   reject;
+                                                 }, note: text, managerId:
+   text, managerName: text, employeeEmail: text, employeeName: text, firmId:
+   text, callerRole: text) -> (WriteResult);
+  approvePTO: (id: text, managerId: text, managerName: text, notes: opt text,
+   employeeEmail: text, employeeName: text, callerRole: text) ->
+   (variant {
+      err: text;
+      ok: PTORequest;
+    });
+  /// Approve a PTO request and sync the employee's PTO balance.
+  /// PTO.approve already calls recalcBalance internally, so the balance is always
+  /// deducted on approval. This function is the firmId-scoped entry point for Cara.
+  /// approverId is the user ID of the approver; approverEmail is only used for notifications.
+  /// Admin and Principal roles bypass all manager-match checks.
+  approvePTOAndSync: (requestId: text, firmId: text, approverId: text,
+   approverName: text, notes: opt text, employeeEmail: text, employeeName:
+   text, callerRole: text) -> (variant {
+                                 err: text;
+                                 ok: PTORequest;
+                               });
+  /// Archive an employee — Admin/Principal only. Sets isArchived = true and isActive = false.
+  /// Records are never deleted; use this instead of any delete operation on users.
+  archiveEmployee: (employeeId: text, firmId: text, requestingRole: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  archiveOnboardingTemplate: (id: text, requestingRole: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  /// Archive a playbook entry — never deleted, only archived. Caller must be admin or principal.
+  archivePlaybookEntry: (entryId: text, archivedBy: text, callerRole:
+   text) -> (variant {
+               err: text;
+               ok;
+             });
+  /// Archive a scenario — sets isArchived = true, never removes from canister state.
+  archiveScenario: (id: text) -> (variant {
+                                    err: text;
+                                    ok;
+                                  });
+  assignOnboardingTemplate: (firmId: text, templateId: text, employeeId:
+   text, employeeName: text, startDate: text, assignedBy: text) ->
+   (variant {
+      err: text;
+      ok: OnboardingAssignment;
+    });
+  /// Assign a resource to a project with full audit trail.
+  assignResourceVerified: (req:
+   record {
+     allocatedHours: float64;
+     createdBy: text;
+     endDate: opt int;
+     firmId: text;
+     notes: text;
+     projectId: text;
+     role: text;
+     startDate: int;
+     userId: text;
+     weeklyCapHours: float64;
+   }) -> (WriteResult);
+  /// Bind a workflow intent to a session. Creates or replaces the binding.
+  bindWorkflowToSession: (userId: text, sessionId: text, intent:
+   WorkflowIntentObject__1) -> ();
+  bulkUpdateFeatureFlags: (flags: vec FeatureFlag) -> (Result_3);
+  /// Cancel an invite.
+  cancelInvite: (inviteId: text) -> (variant {
+                                       err: text;
+                                       ok;
+                                     });
+  /// Cara action: approve an expense on behalf of a manager/admin.
+  /// callerRole is forwarded so admin bypass in Expenses.approveByManager fires correctly.
+  /// Admin role bypasses ALL permission checks — no exceptions.
+  caraApproveExpense: (id: text, approverId: text, approverName: text, notes:
+   opt text, employeeEmail: text, employeeName: text, callerRole: text) ->
+   (variant {
+      err: text;
+      ok: Expense;
+    });
+  /// Cara action: approve a PTO request — full flow including email notification.
+  caraApprovePTO: (id: text, managerId: text, managerName: text, notes:
+   opt text, employeeEmail: text, employeeName: text, callerRole: text) ->
+   (variant {
+      err: text;
+      ok: PTORequest;
+    });
+  /// Send a message to Cara AI. Calls the ICP on-chain LLM with conversation
+  /// history and live data context injected into the system prompt.
+  /// Returns Cara's response text. Falls back gracefully if LLM is unavailable.
+  caraChat: (userId: text, userMessage: text, userRole: text, currentScreen:
+   text, dataContext: text) -> (text);
+  /// Cara action: create expense on behalf of a user.
+  caraCreateExpense: (expense: Expense) -> (variant {
+                                              err: text;
+                                              ok: Expense;
+                                            });
+  /// Cara action: create and immediately return a time entry.
+  /// Used when Cara executes "post X hours to project Y" on behalf of a user.
+  caraCreateTimeEntry: (entry: TimeEntry) ->
+   (variant {
+      err: text;
+      ok: TimeEntry;
+    });
+  /// Cara action: reject an expense on behalf of a manager/admin.
+  /// Admin role bypasses any ownership check — admin can reject anything.
+  caraRejectExpense: (id: text, approverId: text, approverName: text, notes:
+   opt text, employeeEmail: text, employeeName: text, _callerRole: text) ->
+   (variant {
+      err: text;
+      ok: Expense;
+    });
+  /// Cara action: submit an expense for approval.
+  caraSubmitExpense: (id: text, employeeEmail: text, employeeName: text,
+   managerEmail: text, managerName: text) ->
+   (variant {
+      err: text;
+      ok: Expense;
+    });
+  /// Cara action: submit a PTO request on behalf of a user.
+  caraSubmitPTO: (request: PTORequest, managerEmail: text, managerName:
+   text) -> (variant {
+               err: text;
+               ok: PTORequest;
+             });
+  checkAndRegister: (key: text, firmId: text, ttlNs: opt nat64) ->
+   (CheckResult);
+  checkEntityVersion: (entityId: text, clientVersion: nat64) ->
+   (VersionCheck) query;
+  /// Check whether the given role may perform the given action.
+  /// Returns true = allowed, false = denied.
+  checkPermission: (check: PermissionCheck) -> (bool) query;
+  cleanupExpiredKeys: (beforeTimestamp: nat64) -> (nat);
+  /// Clear the active workflow intent (after successful commit or cancel).
+  clearActiveWorkflowIntent: (userId: text) -> ();
+  /// Clear conversation history for a user (fresh start).
+  clearCaraConversation: (userId: text) -> ();
+  completeIdempotentOp: (key: text, result: text) -> (Result);
+  completeOnboardingTask: (assignmentId: text, taskId: text, completedBy:
+   text, requestingRole: text) ->
+   (variant {
+      err: text;
+      ok: OnboardingAssignment;
+    });
+  /// Mark that a user completed a task (removes it from incompleteTasks).
+  completeTask: (userId: text, taskType: text) -> ();
+  /// Advance the active workflow by one step, recording the collected input.
+  /// Returns the updated intent, or null if no active intent exists for this user.
+  completeWorkflowStep: (userId: text, stepIndex: nat, input:
+   record {
+     text;
+     text;
+   }) -> (opt WorkflowIntentObject__1);
+  createAllocation: (req:
+   record {
+     allocatedHours: float64;
+     createdBy: text;
+     endDate: opt int;
+     firmId: text;
+     notes: text;
+     projectId: text;
+     role: text;
+     startDate: int;
+     userId: text;
+     weeklyCapHours: float64;
+   }) -> (variant {
+            err: text;
+            ok: ResourceAllocation;
+          });
+  /// Create a new approval request. Returns WriteResult with the requestId.
+  createApprovalRequest: (req: ApprovalRequest) -> (WriteResult);
+  createExpense: (expense: Expense) -> (variant {
+                                          err: text;
+                                          ok: Expense;
+                                        });
+  /// Create a team invite, store it, and send the invite email.
+  createInvite: (email: text, name: text, firmId: text, invitedBy: text) ->
+   (variant {
+      err: text;
+      ok: record {
+            inviteId: text;
+            token: text;
+          };
+    });
+  createOnboardingTemplate: (firmId: text, name: text, description: text,
+   taskTemplates: vec OnboardingTaskTemplate, createdBy: text) ->
+   (variant {
+      err: text;
+      ok: OnboardingTemplate;
+    });
+  /// Create a new Firm Playbook entry. Caller must be admin or principal.
+  createPlaybookEntry: (firmId: text, workflowId: text, workflowName: 
+   text, action: text, riskFlags: vec text, approverRole: opt text,
+   createdBy: text, createdByName: text, callerRole: text) ->
+   (variant {
+      err: text;
+      ok: PlaybookEntry;
+    });
+  createProject: (project: Project) -> (variant {
+                                          err: text;
+                                          ok: Project;
+                                        });
+  /// Create a rollback token for any action. Returns the tokenId.
+  createRollbackToken: (workflowId: text, entityType: text, entityId: 
+   text, beforeState: text, afterState: text, actorId: text) -> (text);
+  /// Create a new scenario in draft status.
+  createScenario: (firmId: text, name: text, description: text, baselineDate:
+   text, createdBy: text) -> (variant {
+                                err: text;
+                                ok: Scenario;
+                              });
+  /// Create a scenario with full audit trail.
+  createScenarioVerified: (firmId: text, name: text, description: text,
+   baselineDate: text, createdBy: text) -> (WriteResult);
+  createSnapshot: (firmId: text, snapshotType: SnapshotType, data: text) ->
+   (Result_1);
+  createTimeCategory: (req:
+   record {
+     code: text;
+     color: text;
+     createdBy: text;
+     description: text;
+     firmId: text;
+     icon: text;
+     isBillable: bool;
+     name: text;
+   }) -> (variant {
+            err: text;
+            ok: TimeCategory;
+          });
+  createTimeCategoryEntry: (req:
+   record {
+     categoryId: text;
+     date: int;
+     firmId: text;
+     hours: float64;
+     notes: text;
+     userId: text;
+     weekNumber: int;
+     year: int;
+   }) -> (variant {
+            err: text;
+            ok: TimeCategoryEntry;
+          });
+  createTimeEntry: (entry: TimeEntry) -> (variant {
+                                            err: text;
+                                            ok: TimeEntry;
+                                          });
+  /// Create a time entry with full audit trail. Returns WriteResult with
+  /// the entry id, server timestamp, auditLog id, and rollbackTokenId.
+  createTimeEntryVerified: (entry: TimeEntry) -> (WriteResult);
+  createUser: (user: User) -> (variant {
+                                 err: text;
+                                 ok: User;
+                               });
+  deleteAllocation: (id: text) -> (variant {
+                                     err: text;
+                                     ok;
+                                   });
+  deleteFeatureFlag: (name: text) -> (Result);
+  deleteProject: (id: text) -> (variant {
+                                  err: text;
+                                  ok;
+                                });
+  deleteTimeCategory: (id: text) -> (variant {
+                                       err: text;
+                                       ok;
+                                     });
+  deleteTimeCategoryEntry: (id: text) -> (variant {
+                                            err: text;
+                                            ok;
+                                          });
+  deleteTimeEntry: (id: text) -> (variant {
+                                    err: text;
+                                    ok;
+                                  });
+  detectConflict: (entityId: text, entityType: text, firmId: text,
+   clientVersion: nat64, clientData: text) -> (Result_2);
+  /// Dismiss a hint so it won't show again for this user.
+  dismissHint: (userId: text, hintId: text) -> ();
+  /// Check if an employee has approved PTO on a specific date.
+  employeeHasPTOOnDate: (employeeId: text, date: text) -> (bool) query;
+  /// Execute a rollback. Verifies token validity, permission, then reverses the action.
+  executeRollback: (tokenId: text, requesterId: text) -> (WriteResult);
+  exportAuditForCompliance: (firmId: text, since: nat64, until: nat64) ->
+   (text) query;
+  forceCloseCircuit: (name: text) -> (Result);
+  forceOpenCircuit: (name: text) -> (Result);
+  /// Generate a human-readable migration report.
+  generateMigrationReport: () -> (MigrationReport) query;
+  /// Generate a role-aware predictive briefing for a user.
+  generatePredictiveBriefing: (userId: text, firmId: text, role: text) ->
+   (record {
+      firmHealthSummary: opt text;
+      incompleteWorkflows: vec text;
+      lastLoginSummary: text;
+      nextBestActions: vec text;
+      recommendations: vec text;
+      urgentItems: vec text;
+    });
+  /// Get the current active workflow intent for a user (null if none in flight).
+  getActiveWorkflowIntent: (userId: text) -> (opt WorkflowIntentObject__1);
+  /// Get all active workflow bindings for a firm (for monitoring / Admin view).
+  /// Filters by userId prefix matching the firmId (convention: userId = "FIRM_ID:USER_ID").
+  getAllActiveWorkflows: (firmId: text) ->
+   (vec record {
+          text;
+          WorkflowIntentObject__1;
+        }) query;
+  getAllCircuitStatuses: () -> (vec CircuitBreakerStatus) query;
+  getAllFeatureFlags: () -> (vec FeatureFlag) query;
+  getAllocation: (id: text) -> (opt ResourceAllocation) query;
+  getAllocationSummary: (userId: text, projectId: text, loggedHours:
+   float64) -> (AllocationSummary) query;
+  /// Get the current state of an approval chain.
+  getApprovalChainStatus: (requestId: text) ->
+   (record {
+      isComplete: bool;
+      isFailed: bool;
+      nextRequiredRole: opt text;
+      totalApproved: nat;
+      totalRejected: nat;
+      totalRequired: nat;
+    }) query;
+  /// Get a single approval request by requestId.
+  getApprovalRequest: (requestId: text) -> (opt ApprovalRequest) query;
+  /// All approved PTO requests for a specific employee, scoped to a firm.
+  /// HR module uses this to display approved PTO in an employee's profile.
+  getApprovedPTOForEmployee: (employeeId: text, firmId: text) ->
+   (vec PTORequest) query;
+  /// Get the full audit trail for a specific entity (e.g., all entries for a TimeEntry id).
+  getAuditTrailForEntity: (entityType: text, entityId: text) ->
+   (vec AuditEntry) query;
+  /// Get a briefing-ready summary: what's changed since last login, incomplete tasks, pattern nudges.
+  getBriefingData: (userId: text, firmId: text) -> (BriefingData);
+  getCARAVersion: () -> (text) query;
+  /// Retrieve full conversation history for a user (for display in the UI).
+  getCaraConversation: (userId: text) -> (vec Message) query;
+  getCircuitStatus: (name: text) -> (opt CircuitBreakerStatus) query;
+  getConflictHistory: (firmId: text, since: nat64) -> (vec Conflict) query;
+  /// Return the current highest active memory phase number.
+  getCurrentMemoryPhase: () -> (nat) query;
+  getCurrentMigrationVersion: () -> (nat64) query;
+  /// Compute live dashboard KPIs from all data stores for a firm.
+  getDashboardKPIs: (firmId: text) -> (DashboardKPIs) query;
+  getDemoAnalyticsSummary: (firmId: text) -> (DemoAnalyticsSummary) query;
+  /// List draft (unsubmitted) time entries for a user — used by Cara to nudge users.
+  getDraftTimeEntriesByUser: (userId: text) -> (vec TimeEntry) query;
+  /// Returns the list of field names the requesting role may edit for a target user.
+  getEditableFields: (requestingRole: text, isSelf: bool) -> (vec text) query;
+  /// Get the list of enabled module IDs for a firm.
+  getEnabledModules: (firmId: text) -> (vec text) query;
+  getEntityVersion: (entityId: text) -> (nat64) query;
+  getEventCheckpointAt: (targetTime: nat64) -> (opt nat64) query;
+  getEventsByEntity: (entityId: text, entityType: text) ->
+   (vec EventEntry) query;
+  getEventsByFirm: (firmId: text, since: nat64, until: nat64) ->
+   (vec EventEntry) query;
+  getEventsSince: (sequence: nat64, limit: nat) -> (vec EventEntry) query;
+  getExpense: (id: text) -> (opt Expense) query;
+  getExpenseApprovalSteps: (expenseId: text) ->
+   (vec ExpenseApprovalStep) query;
+  /// Get the stored firm pattern for a firm.
+  getFirmPatterns: (firmId: text) -> (opt FirmPattern);
+  /// Get the settings for a firm.  Returns null if not yet initialised.
+  getFirmSettings: (firmId: text) -> (opt FirmSettings) query;
+  /// Get the full audit trail for a firm (most recent `limit` entries).
+  getFullAuditTrail: (firmId: text, limit: nat) -> (vec AuditEntry) query;
+  getHealthHistory: (limit: nat) -> (vec SystemHealth) query;
+  getIdempotencyStats: () -> (Stats) query;
+  /// Look up an invite by token (for the accept page).
+  getInviteByToken: (token: text) ->
+   (opt record {
+          email: text;
+          expiresAt: int;
+          id: text;
+          name: text;
+          status: text;
+        }) query;
+  getLatestEventSequence: () -> (nat64) query;
+  getLatestSnapshot: (firmId: text) -> (opt Snapshot) query;
+  getLiveness: () -> (bool) query;
+  /// Get the full persistent memory record for a user.
+  getMemory: (userId: text) -> (opt UserMemoryRecord);
+  /// List all memory evolution phases (1-5), their active status, and features.
+  getMemoryEvolutionPhases: () -> (vec MemoryEvolutionPhase) query;
+  getMigrationHistory: () -> (vec MigrationEntry) query;
+  getMigrationStatus: (version: nat64) -> (opt MigrationStatus) query;
+  /// Get audit entries for a specific user (actor).
+  getMyAuditTrail: (userId: text, limit: nat) -> (vec AuditEntry) query;
+  getPTOBalance: (employeeId: text, year: nat) -> (opt PTOBalance) query;
+  getPTORequest: (id: text) -> (opt PTORequest) query;
+  getPendingApprovals: (userId: text, firmId: text, callerRole: text) ->
+   (PendingApprovals) query;
+  getPendingConflicts: (firmId: text) -> (vec Conflict) query;
+  /// Return all active Firm Playbook entries for a firm.
+  getPlaybookEntriesForFirm: (firmId: text) -> (vec PlaybookEntry) query;
+  /// Return the most recent active entry for a specific workflow within a firm.
+  getPlaybookEntryForWorkflow: (firmId: text, workflowId: text) ->
+   (opt PlaybookEntry) query;
+  /// Return the full version history for a playbook entry.
+  getPlaybookEntryHistory: (entryId: text) -> (vec PlaybookHistory) query;
+  getProject: (id: text) -> (opt Project) query;
+  /// Returns live project actuals from approved time entries for a project.
+  getProjectActuals: (projectId: text) -> (ProjectActuals) query;
+  /// Live computed project actuals — total hours, billable hours, non-billable hours, and
+  /// estimated cost (billableHours * avg billable rate). Scoped to firmId for security.
+  getProjectActualsByFirm: (projectId: text, firmId: text) ->
+   (record {
+      billableHours: float64;
+      nonBillableHours: float64;
+      totalCost: float64;
+      totalHours: float64;
+    }) query;
+  getProjectBudgetStatus: (projectId: text, contractHours: float64,
+   weeklyLoggedHours: float64) -> (ProjectBudgetStatus) query;
+  /// Returns a full cross-module project summary: hours, expenses, allocation, utilisation.
+  getProjectSummary: (projectId: text) -> (opt ProjectSummary) query;
+  getReadiness: () -> (bool) query;
+  /// Get a rollback token by its tokenId.
+  getRollbackToken: (tokenId: text) -> (opt RollbackToken) query;
+  /// Get a single scenario by id (returns null if not found).
+  getScenarioById: (id: text) -> (opt Scenario) query;
+  /// Get all active (non-archived) scenarios for a firm.
+  getScenariosByFirm: (firmId: text) -> (vec Scenario) query;
+  getSnapshotAt: (firmId: text, timestamp: nat64) -> (opt Snapshot) query;
+  getSystemHealth: () -> (SystemHealth) query;
+  /// Return a comprehensive system health status for Admin dashboards and monitoring.
+  getSystemHealthStatus: () ->
+   (record {
+      activeConflicts: nat;
+      activeWorkflowBindings: nat;
+      caraVersion: text;
+      components: vec record {
+                        text;
+                        text;
+                      };
+      idempotencyStats: Stats;
+      openCircuits: vec text;
+      pendingApprovals: nat;
+      recentErrors: vec record {
+                          text;
+                          int;
+                        };
+      status: text;
+    }) query;
+  getSystemMetrics: () -> (Metrics) query;
+  getSystemStatus: () -> (SystemStatus) query;
+  getTimeCategory: (id: text) -> (opt TimeCategory) query;
+  getTimeCategoryEntry: (id: text) -> (opt TimeCategoryEntry) query;
+  getTimeCategorySummary: (firmId: text, startDate: int, endDate: int) ->
+   (vec CategorySummary) query;
+  getTimeEntriesByFirm: (firmId: text) -> (vec TimeEntry) query;
+  getTimeEntriesByProject: (projectId: text) -> (vec TimeEntry) query;
+  getTimeEntriesByUser: (userId: text) -> (vec TimeEntry) query;
+  getTimeEntry: (id: text) -> (opt TimeEntry) query;
+  getUser: (id: text) -> (opt User) query;
+  /// Get the full extended Cara memory for a user.
+  getUserCaraMemory: (userId: text) -> (opt UserCaraMemory);
+  /// Get preferences for a user.  Returns null if not yet set; frontend should use defaults.
+  getUserPreferences: (userId: text) -> (opt UserPreferences) query;
+  /// Get user record scoped to the requesting role — strips financials for roles that cannot see them.
+  getUserView: (id: text, requestingRole: text) -> (opt UserView) query;
+  /// Get the workflow binding for a session (null if expired or not found).
+  getWorkflowBinding: (sessionId: text) -> (opt WorkflowBinding) query;
+  getWorkflowGraph: () -> (WorkflowGraph) query;
+  getWorkflowNode: (id: text) -> (opt WorkflowNode) query;
+  getWorkflowsByModule: (module: text) -> (vec WorkflowNode) query;
+  getWorkflowsByRole: (role: text) -> (vec WorkflowNode) query;
+  /// Initialise default settings for a new firm.
+  /// Idempotent — safe to call multiple times; returns existing settings if already initialised.
+  initFirmSettings: (firmId: text, firmName: text, industry: text) ->
+   (variant {
+      err: text;
+      ok: FirmSettings;
+    });
+  /// Seed the complete workflow graph for all modules.
+  /// Idempotent — safe to call multiple times; re-seeds on each call.
+  initWorkflowGraph: () -> ();
+  /// One-time idempotent initialization: seeds workflow graph, registers v2.0.0 migration,
+  /// sets test harness flag to disabled, and activates memory phases 1-4.
+  /// Safe to call multiple times — each sub-operation is idempotent.
+  initializeCARA: () -> ();
+  isCircuitAvailable: (name: text) -> (bool);
+  isFeatureEnabled: (name: text) -> (bool) query;
+  isFeatureEnabledForFirm: (name: text, firmId: text) -> (bool) query;
+  isFeatureEnabledForPercent: (name: text, userId: text) -> (bool) query;
+  isFeatureEnabledForRole: (name: text, role: text) -> (bool) query;
+  isIdempotencyKeyRegistered: (key: text) -> (bool) query;
+  listActiveTimeCategories: (firmId: text) -> (vec TimeCategory) query;
+  listAllocationsByFirm: (firmId: text) -> (vec ResourceAllocation) query;
+  listAllocationsByProject: (projectId: text) ->
+   (vec ResourceAllocation) query;
+  listAllocationsByUser: (userId: text) -> (vec ResourceAllocation) query;
+  /// All approved PTO requests for an employee — for HR balance display.
+  listApprovedPTOByEmployee: (employeeId: text) -> (vec PTORequest) query;
+  /// All approved PTO requests for a firm — for resource planning capacity blocks.
+  listApprovedPTOByFirm: (firmId: text) -> (vec PTORequest) query;
+  /// Industry-neutral default expense category names for new-firm dropdowns.
+  listDefaultExpenseCategories: () -> (vec text) query;
+  /// Industry-neutral default PTO type names for new-firm dropdowns.
+  listDefaultPTOTypes: () -> (vec text) query;
+  listDefaultProjectTypes: () -> (vec text) query;
+  listDemoSessions: (firmId: text) -> (vec DemoSession) query;
+  listExpenseNotifications: () -> (vec EmailNotification) query;
+  listExpenses: () -> (vec Expense) query;
+  listExpensesByEmployee: (employeeId: text) -> (vec Expense) query;
+  listExpensesByFirm: (firmId: text, requestingRole: text, requestingUserId:
+   text) -> (vec Expense) query;
+  /// User-scoped expense approvals — returns only the expenses this user/role can approve.
+  /// Admin/Principal/Finance see all Submitted + ManagerApproved; PM/HR see all Submitted.
+  listExpensesPendingApprovalForUser: (firmId: text, userId: text, userRole:
+   text) -> (vec Expense) query;
+  listExpensesPendingFinanceRecording: (firmId: text) -> (vec Expense) query;
+  listExpensesPendingManagerApproval: (firmId: text) -> (vec Expense) query;
+  /// List approval requests I initiated.
+  listMyApprovalRequests: (userId: text) -> (vec ApprovalRequest) query;
+  listOnboardingAssignmentsByEmployee: (employeeId: text) ->
+   (vec OnboardingAssignment) query;
+  listOnboardingAssignmentsByFirm: (firmId: text) ->
+   (vec OnboardingAssignment) query;
+  listOnboardingTemplates: (firmId: text) -> (vec OnboardingTemplate) query;
+  listPTOByEmployee: (employeeId: text) -> (vec PTORequest) query;
+  listPTOByFirm: (firmId: text, requestingRole: text, requestingUserId:
+   text) -> (vec PTORequest) query;
+  listPTONotifications: () -> (vec EmailNotification) query;
+  listPTOPendingApproval: (firmId: text) -> (vec PTORequest) query;
+  /// User-scoped PTO approvals — returns only the PTO requests this user/role can approve.
+  /// Admin/Principal/HR/ProjectManager see all Submitted PTO for the firm.
+  listPTOPendingApprovalForUser: (firmId: text, userId: text, userRole:
+   text) -> (vec PTORequest) query;
+  /// List all pending approval requests for a firm and role.
+  /// firmId is matched against entityId prefix convention "FIRM_ID:...".
+  /// For simplicity, returns all pending requests where the role is in requiredRoles.
+  listPendingApprovals: (firmId: text, role: text) ->
+   (vec ApprovalRequest) query;
+  /// List all pending invites for a firm.
+  listPendingInvites: (firmId: text) ->
+   (vec
+     record {
+       email: text;
+       expiresAt: int;
+       id: text;
+       name: text;
+       sentAt: int;
+       status: text;
+     }) query;
+  listProjectAllocationsByFirm: (firmId: text) ->
+   (vec record {
+          text;
+          vec ResourceAllocation;
+        }) query;
+  listProjects: () -> (vec Project) query;
+  listProjectsByFirm: (firmId: text) -> (vec Project) query;
+  listProjectsByManager: (managerId: text) -> (vec Project) query;
+  /// List the last 20 rollback tokens for a given actor.
+  listRollbackTokens: (actorId: text) -> (vec RollbackToken) query;
+  listSnapshots: (firmId: text) -> (vec Snapshot) query;
+  listTimeCategoriesByFirm: (firmId: text) -> (vec TimeCategory) query;
+  listTimeCategoryEntriesByFirm: (firmId: text, weekNumber: int, year:
+   int) -> (vec TimeCategoryEntry) query;
+  listTimeCategoryEntriesByUser: (userId: text, weekNumber: int, year:
+   int) -> (vec TimeCategoryEntry) query;
+  listTimeEntries: () -> (vec TimeEntry) query;
+  /// Role-scoped time entries for a firm.
+  /// Admin/Principal: all entries. Manager/PM: entries for their managed users.
+  /// Staff/Accountant/HR: own entries only.
+  listTimeEntriesByFirm: (firmId: text, requestingRole: text,
+   requestingUserId: text) -> (vec TimeEntry) query;
+  listUsers: () -> (vec User) query;
+  listUsersByFirm: (firmId: text) -> (vec User) query;
+  /// Record that CARA showed the SOP capture prompt for a workflow.
+  /// Call this immediately after surfacing the prompt to the user.
+  markSOPPrompted: (firmId: text, workflowId: text) -> ();
+  markSnapshotRestored: (snapshotId: text) -> (Result);
+  nukeAllDemoData: (firmId: text, requestingRole: text) ->
+   (variant {
+      err: text;
+      ok: nat;
+    });
+  pruneOldSnapshots: (firmId: text, keepCount: nat) -> (nat);
+  /// Purge expired workflow bindings to reclaim memory. Returns count removed.
+  purgeExpiredBindings: () -> (nat);
+  queryAuditByActor: ("principal": text, since: nat64) ->
+   (vec AuditEntry) query;
+  queryAuditByFirm: (firmId: text, since: nat64, until: nat64) ->
+   (vec AuditEntry) query;
+  queryAuditByTarget: (targetEntity: text, targetId: text) ->
+   (vec AuditEntry) query;
+  /// Record an action event for pattern analysis.
+  /// Pass timestamp = 0 to use Time.now() on the backend.
+  recordAction: (userId: text, actionType: text, timestamp: int) -> ();
+  recordAudit: (entry: AuditEntry) -> (Result_1);
+  recordCircuitFailure: (name: text) -> (Result);
+  recordCircuitSuccess: (name: text) -> (Result);
+  recordComponentHealth: (component: ComponentHealth) -> ();
+  recordDemoEvent: (userId: text, sessionId: text, firmId: text, eventType:
+   text, pagePath: text, action: text, result: text, durationSeconds: 
+   nat) -> ();
+  recordExpenseByFinance: (id: text, approverId: text, approverName: 
+   text, notes: opt text, employeeEmail: text, employeeName: text) ->
+   (variant {
+      err: text;
+      ok: Expense;
+    });
+  /// Record a completed workflow for firm-level pattern analysis.
+  recordFirmActivity: (firmId: text, workflowId: text, role: text,
+   completedAt: int) -> ();
+  /// Record the last used action pill for Cara pattern analysis.
+  recordLastUsedPill: (userId: text, pillId: text) -> ();
+  /// Called on every login — updates lastLoginAt, sets currentSessionStartedAt,
+  /// increments loginCount. Creates the record if it does not exist yet.
+  recordLogin: (userId: text, firmId: text, role: text) -> ();
+  /// Register and apply the CARA 2.0 schema migration. Idempotent.
+  registerAndApplyCaraV200: () -> (Result);
+  registerCircuit: (config: CircuitBreakerConfig) -> (Result);
+  registerMigration: (migration: MigrationEntry) -> (Result);
+  rejectExpenseByManager: (id: text, approverId: text, approverName: 
+   text, notes: opt text, employeeEmail: text, employeeName: text) ->
+   (variant {
+      err: text;
+      ok: Expense;
+    });
+  rejectPTO: (id: text, managerId: text, managerName: text, notes: opt text,
+   employeeEmail: text, employeeName: text) ->
+   (variant {
+      err: text;
+      ok: PTORequest;
+    });
+  replayEventsFrom: (sequence: nat64) -> (vec EventEntry) query;
+  /// Resend an existing invite email (refreshes token and expiry).
+  resendInvite: (inviteId: text) -> (variant {
+                                       err: text;
+                                       ok;
+                                     });
+  resetCircuit: (name: text) -> (Result);
+  /// Reset a user's preferences to system defaults.
+  resetUserPreferences: (userId: text, firmId: text) ->
+   (variant {
+      err: text;
+      ok: UserPreferences;
+    });
+  resolveConflict: (conflictId: text, resolution: ConflictResolution,
+   mergedData: opt text) -> (Result);
+  rollbackMigration: (version: nat64) -> (Result);
+  /// Set or replace the active workflow intent for a user (CARA multi-step flow state).
+  setActiveWorkflowIntent: (userId: text, intent: WorkflowIntentObject__1) ->
+   ();
+  setFeatureFlag: (flag: FeatureFlag) -> (Result);
+  setPTOBalance: (balance: PTOBalance) -> ();
+  setSystemVersion: (v: text) -> ();
+  /// Upsert the full preferences record for a user.
+  /// Any authenticated user may set their own preferences — no role restriction.
+  setUserPreferences: (userId: text, firmId: text, prefs:
+   record {
+     caraAutoOpen: bool;
+     caraAutoOpenBriefing: bool;
+     defaultView: text;
+     language: text;
+     notificationFrequency: text;
+     sidebarCollapsed: bool;
+     theme: text;
+     visibleHomeCards: vec text;
+   }) -> (variant {
+            err: text;
+            ok: UserPreferences;
+          });
+  /// Check whether CARA should prompt the user to capture an SOP for a workflow.
+  /// Returns true when no active entry exists AND (never prompted OR >7 days since last prompt).
+  shouldPromptForSOP: (firmId: text, workflowId: text) -> (bool) query;
+  /// Mark that a user started a task (for incomplete-task tracking).
+  startTask: (userId: text, taskType: text, description: text, routeHint:
+   text, contextData: text) -> ();
+  /// Create a time entry and return it. Project actuals are always computed live on read,
+  /// so no additional sync step is needed — actuals are always fresh from getProjectActuals.
+  /// firmId is validated to match the entry before creation.
+  submitAndSyncTimeEntry: (entry: TimeEntry, firmId: text) ->
+   (variant {
+      err: text;
+      ok: TimeEntry;
+    });
+  /// Submit an approval or rejection for a request.
+  submitApproval: (requestId: text, approverId: text, approved: bool, reason:
+   opt text) -> (WriteResult);
+  /// Submit a draft expense for manager approval.
+  /// Caller provides employee and manager email/name for notifications.
+  submitExpense: (id: text, employeeEmail: text, employeeName: text,
+   managerEmail: text, managerName: text) ->
+   (variant {
+      err: text;
+      ok: Expense;
+    });
+  /// Submit an expense with full audit trail.
+  submitExpenseVerified: (expense: Expense, employeeEmail: text,
+   employeeName: text, managerEmail: text, managerName: text) ->
+   (WriteResult);
+  /// Submit a PTO request; caller provides manager email/name for notifications.
+  submitPTORequest: (request: PTORequest, managerEmail: text, managerName:
+   text) -> (variant {
+               err: text;
+               ok: PTORequest;
+             });
+  /// Run all four test suites and aggregate results.
+  test_runAllTests: () ->
+   (record {
+      failed: nat;
+      passed: nat;
+      results: vec record {
+                     text;
+                     bool;
+                     text;
+                   };
+      totalTests: nat;
+    });
+  /// Validate that the audit trail is written, queryable, and complete.
+  test_validateAuditTrail: () ->
+   (record {
+      passed: bool;
+      steps: vec record {
+                   text;
+                   bool;
+                   text;
+                 };
+    });
+  /// Validate that Cara context retention (WorkflowIntentObject) persists correctly.
+  test_validateContextRetention: () ->
+   (record {
+      passed: bool;
+      steps: vec record {
+                   text;
+                   bool;
+                   text;
+                 };
+    });
+  /// Validate the PTO approval flow end-to-end.
+  test_validatePTOApprovalFlow: () ->
+   (record {
+      passed: bool;
+      steps: vec record {
+                   text;
+                   bool;
+                   text;
+                 };
+    });
+  /// Validate and exercise the full time entry flow end-to-end.
+  test_validateTimeEntryFlow: () ->
+   (record {
+      passed: bool;
+      steps: vec record {
+                   text;
+                   bool;
+                   text;
+                 };
+    });
+  /// Toggle a module on or off.  Admin-only.
+  toggleFirmModule: (firmId: text, moduleId: text, enabled: bool, callerRole:
+   text, updatedBy: text) -> (variant {
+                                err: text;
+                                ok;
+                              });
+  /// Update the lastActivityAt timestamp on a binding, extending its expiry.
+  touchWorkflowBinding: (sessionId: text) -> ();
+  /// Remove a workflow binding (after commit or cancel).
+  unbindWorkflow: (sessionId: text) -> ();
+  updateAllocation: (id: text, updates:
+   record {
+     allocatedHours: opt float64;
+     endDate: opt opt int;
+     notes: opt text;
+     role: opt text;
+     weeklyCapHours: opt float64;
+   }) -> (variant {
+            err: text;
+            ok: ResourceAllocation;
+          });
+  /// Update an employee record with role check and full audit trail.
+  updateEmployeeVerified: (employeeId: text, firmId: text, fields:
+   UserFieldUpdates, requestingRole: text, requestorId: text) ->
+   (WriteResult);
+  /// Role-scoped employee update with firmId validation.
+  /// Validates that requestingRole is allowed to update the provided fields,
+  /// then applies the update. Wraps the existing updateFields logic.
+  updateEmployeeWithRoleCheck: (employeeId: text, firmId: text, fields:
+   UserFieldUpdates, requestingRole: text, requestorId: text) ->
+   (variant {
+      err: text;
+      ok: User;
+    });
+  updateEntityVersion: (entityId: text) -> (nat64);
+  /// Fully update firm settings.  Admin-only.
+  updateFirmSettings: (firmId: text, callerRole: text, updatedBy: text,
+   incoming:
+   record {
+     approvalChain: ApprovalChain;
+     auditLogRetentionDays: nat;
+     caraMemoryEnabled: bool;
+     currency: text;
+     enabledModules: vec text;
+     firmName: text;
+     fiscalYearStart: text;
+     industry: text;
+     timezone: text;
+   }) -> (variant {
+            err: text;
+            ok: FirmSettings;
+          });
+  /// Recompute and store the FirmPattern for a firm from the raw activity log.
+  updateFirmWorkflowCompletionRate: (firmId: text) -> ();
+  updateOnboardingTemplate: (id: text, name: text, description: text,
+   taskTemplates: vec OnboardingTaskTemplate, updatedBy: text) ->
+   (variant {
+      err: text;
+      ok: OnboardingTemplate;
+    });
+  /// Update an existing playbook entry. Caller must be admin or principal.
+  updatePlaybookEntry: (entryId: text, newAction: text, riskFlags: vec text,
+   approverRole: opt text, updatedBy: text, callerRole: text) ->
+   (variant {
+      err: text;
+      ok: PlaybookEntry;
+    });
+  /// Update user preferences (Cara AI mode, voice enabled).
+  updatePreferences: (userId: text, caraAIEnabled: bool, voiceEnabled:
+   bool) -> ();
+  updateProject: (project: Project) -> (variant {
+                                          err: text;
+                                          ok: Project;
+                                        });
+  /// Update a project with full audit trail.
+  updateProjectVerified: (project: Project, actorId: text) -> (WriteResult);
+  /// Update scenario fields (name, description, changes JSON, results JSON, status, riskScore).
+  updateScenario: (id: text, name: text, description: text, changes: 
+   text, results: text, status: text, riskScore: nat) ->
+   (variant {
+      err: text;
+      ok: Scenario;
+    });
+  updateTimeCategory: (id: text, updates:
+   record {
+     color: opt text;
+     description: opt text;
+     icon: opt text;
+     isActive: opt bool;
+     isBillable: opt bool;
+     name: opt text;
+   }) -> (variant {
+            err: text;
+            ok: TimeCategory;
+          });
+  updateTimeCategoryEntry: (id: text, updates:
+   record {
+     hours: opt float64;
+     notes: opt text;
+   }) -> (variant {
+            err: text;
+            ok: TimeCategoryEntry;
+          });
+  updateTimeEntry: (entry: TimeEntry) -> (variant {
+                                            err: text;
+                                            ok: TimeEntry;
+                                          });
+  updateUser: (user: User) -> (variant {
+                                 err: text;
+                                 ok: User;
+                               });
+  /// Role-scoped partial update — only the fields the requesting role is allowed to change.
+  /// requestorId is the id of the person making the request (for self-edit detection).
+  updateUserFields: (targetUserId: text, requestorId: text, requestingRole:
+   text, updates: UserFieldUpdates) -> (variant {
+                                          err: text;
+                                          ok: User;
+                                        });
+  /// Update a single named preference field.  Valid keys:
+  ///   theme | defaultView | notificationFrequency | sidebarCollapsed |
+  ///   caraAutoOpen | caraAutoOpenBriefing | language
+  updateUserPreference: (userId: text, firmId: text, key: text, value:
+   text) -> (variant {
+               err: text;
+               ok;
+             });
+  updateUserWithRole: (userId: text, updatedUser: UserFieldUpdates,
+   requestingRole: text, requestingUserId: text) ->
+   (variant {
+      err: text;
+      ok: UserView;
+    });
+  validateAllocation: (userId: text, projectId: text, firmId: text,
+   requestedHours: float64, existingAllocId: opt text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  /// Validate a resource allocation without writing.
+  validateAllocationInputs: (alloc:
+   record {
+     endDate: text;
+     hoursPerWeek: float64;
+     projectId: text;
+     startDate: text;
+     userId: text;
+   }) -> (ValidationResult) query;
+  /// Validate an expense without writing.
+  validateExpenseInputs: (exp:
+   record {
+     amount: float64;
+     category: text;
+     description: text;
+     projectId: text;
+   }) -> (ValidationResult) query;
+  /// Validate a PTO request without writing.
+  validatePTORequestInputs: (req:
+   record {
+     endDate: text;
+     notes: opt text;
+     ptoType: text;
+     startDate: text;
+   }) -> (ValidationResult) query;
+  /// Validate a project without writing.
+  validateProjectInputs: (proj:
+   record {
+     budget: float64;
+     endDate: text;
+     name: text;
+     startDate: text;
+   }) -> (ValidationResult) query;
+  /// Validate a scenario without writing.
+  validateScenarioInputs: (scen:
+   record {
+     description: text;
+     name: text;
+     projectId: text;
+   }) -> (ValidationResult) query;
+  /// Validate a time entry without writing — returns ValidationResult for the frontend.
+  validateTimeEntryInputs: (entry:
+   record {
+     activity: text;
+     date: text;
+     hours: float64;
+     notes: text;
+     projectId: text;
+   }) -> (ValidationResult) query;
+  verifyAuditCompleteness: (since: nat64, until: nat64) ->
+   (CompletenessReport) query;
+  verifyEventLogIntegrity: () -> (IntegrityReport) query;
+  verifyMigrationConsistency: () -> (ConsistencyReport) query;
+  /// Verify that all expected schema 2.0.0 stable variables are registered.
+  verifySchemaVersion: () -> (SchemaVerifyResult) query;
+  verifySnapshot: (snapshotId: text) -> (VerifyResult) query;
+  /// 4. Advance the WIO to the next step.
+  wio_advance_step: (userId: text, nextStepId: text, expectedInput: text,
+   nextActions: vec text) -> (variant {
+                                err: text;
+                                ok: WorkflowIntentObject;
+                              });
+  /// 7. Delete the WIO for a user (workflow complete or cancelled).
+  wio_clear: (userId: text) -> (variant {
+                                  err: text;
+                                  ok: bool;
+                                });
+  /// Return the current CARA version string. Used by the frontend to display
+  /// the CARA version in the overlay and in AuditLog entries as caraVersion.
+  /// 1. Create or overwrite the WIO for a user. Called when a pill is tapped.
+  wio_create: (userId: text, workflowId: text, userRole: text, firmId: 
+   text, firstStepId: text, expectedInput: text, nextActions: vec text) ->
+   (variant {
+      err: text;
+      ok: WorkflowIntentObject;
+    });
+  /// 2. Get the current WIO for a user. Called at the start of every CARA interaction.
+  wio_get: (userId: text) -> (opt WorkflowIntentObject) query;
+  /// 9. Retrieve a specific input value by key from the WIO.
+  wio_get_input: (userId: text, key: text) -> (opt text) query;
+  /// 2b. Set (full replace) the WIO for a user. Called when CARA writes back the full WIO.
+  /// This is the canonical write-back path for the frontend WIO persistence loop.
+  wio_set: (userId: text, wio: WorkflowIntentObject) -> ();
+  /// 5. Set status="awaiting_input". MUST be called BEFORE appending the question to chat.
+  wio_set_awaiting_confirmation: (userId: text, confirmationType: text) ->
+   (variant {
+      err: text;
+      ok: WorkflowIntentObject;
+    });
+  /// 8. Update currentItemIndex and totalItems for approval-walk workflows.
+  wio_set_item_index: (userId: text, index: nat, total: nat) ->
+   (variant {
+      err: text;
+      ok: WorkflowIntentObject;
+    });
+  /// 6. Set status="ready_to_commit" — diff shown, waiting for explicit "Make It So".
+  wio_set_ready_to_commit: (userId: text) ->
+   (variant {
+      err: text;
+      ok: WorkflowIntentObject;
+    });
+  /// 3. Upsert a single input key-value pair into the WIO.
+  wio_update_input: (userId: text, key: text, value: text) ->
+   (variant {
+      err: text;
+      ok: WorkflowIntentObject;
+    });
+}
